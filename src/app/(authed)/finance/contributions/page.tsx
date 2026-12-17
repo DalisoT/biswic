@@ -11,6 +11,7 @@ import { config } from '@/lib/config';
 import Link from 'next/link';
 import { Upload, FileText } from 'lucide-react';
 import { ContributionAdjustControl } from '@/components/contributions/contribution-adjust-control';
+import { cooperativeDateKey } from '@/lib/contribution-date';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,7 @@ export default async function FinanceContributionsPage({ searchParams }: PagePro
   const sp = await searchParams;
   const canRecord = canActAs(user, canRecordContributions);
   const now = new Date();
+  const todayKey = cooperativeDateKey(now);
   const month = sp.month ? Number(sp.month) : now.getMonth() + 1;
   const year = sp.year ? Number(sp.year) : now.getFullYear();
 
@@ -168,6 +170,8 @@ export default async function FinanceContributionsPage({ searchParams }: PagePro
                           amount={Number(c.amount)}
                           memberName={c.member.fullName}
                           paidPeriods={paidPeriodsByMember.get(c.memberId) ?? []}
+                          receivedAtDate={cooperativeDateKey(c.receivedAt)}
+                          todayDate={todayKey}
                         />
                       </TableCell>
                     )}

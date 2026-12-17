@@ -20,6 +20,7 @@ import {
 } from '@/lib/contribution-adjust';
 import { formatMonthLabel, type MonthKey } from '@/lib/member-leaving';
 import { normaliseReceiptNumber } from '@/lib/contribution-receipt';
+import { checkContributionDateEdit, cooperativeDateKey } from '@/lib/contribution-date';
 import { createNotification, notifyAllMembers } from '@/server/actions/notifications';
 
 const singleSchema = z.object({
@@ -392,6 +393,130 @@ export async function getMonthlyContributionStats(
 // method, the date received, the receipt number and the bucket allocations
 // are all left alone, and nothing is ever deleted.
 // ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// Correcting the date a payment was received
+// ----------------------------------------------------------------------------
+// The date received says when the money actually landed. It is what the
+// receipt says and what the member was told. A payment typed into the ledger
+// weeks after the money arrived, or one whose date was captured off the wrong
+// field of the form, gets the wrong date, and once it is on the ledger there
+// was no way to put it right.
+//
+// Only the date changes. The amount, the period, the payment method, the
+// receipt number and the bucket allocations are all left exactly as they were.
+//
+// The date is display and audit only: the arrears engine reads the month and
+// the year, so correcting a date never changes what anybody owes.
+// ----------------------------------------------------------------------------
+
+const dateEditSchema = z.object({
+  contributionId: z.string().uuid(),
+  receivedAt: z.string().min(1),
+  reason: z.string().optional(),
+});
+
+export async function editContributionDateAction(
+  formData: FormData,
+): Promise<AdjustContributionResult> {
+  const user = await requireUser();
+
+  if (!canActAs(user, canRecordContributions)) {
+    return { error: 'You do not have permission to correct contribution dates.' };
+  }
+
+  const reasonRaw = formData.get('reason');
+
+  const parsed = dateEditSchema.safeParse({
+    contributionId: formData.get('contributionId'),
+    receivedAt: formData.get('receivedAt'),
+    reason: typeof reasonRaw === 'string' ? reasonRaw : undefined,
+  });
+  if (!parsed.success) {
+    return {
+      error: 'Invalid input. ' + parsed.error.issues.map((i) => i.message).join(', '),
+    };
+  }
+
+  const target = parsed.data.receivedAt.trim().slice(0, 10);
+  const today = cooperativeDateKey(new Date());
+
+  const contribution = await prisma.contribution.findUnique({
+    where: { id: parsed.data.contributionId },
+    include: {
+      member: {
+        select: { id: true, serviceNumber: true, fullName: true },
+      },
+    },
+  });
+  if (!contribution) {
+    return { error: 'That payment could not be found.' };
+  }
+
+  const current = cooperativeDateKey(contribution.receivedAt);
+
+  const check = checkContributionDateEdit({ current, target, today });
+  if (!check.ok) {
+    return { error: check.error };
+  }
+
+  const before = contribution.receivedAt.toISOString();
+  const after = new Date(target + 'T00:00:00Z');
+
+  try {
+    await prisma.contribution.update({
+      where: { id: contribution.id },
+      data: { receivedAt: after },
+    });
+  } catch (err: any) {
+    return { error: err.message ?? 'Failed to correct the date.' };
+  }
+
+  const reason = (parsed.data.reason ?? '').trim();
+  const period = formatMonthLabel({ year: contribution.year, month: contribution.month });
+  const amount = Number(contribution.amount);
+
+  await logAudit({
+    userId: user.id,
+    action: AUDIT_ACTIONS.CONTRIBUTION_DATE_EDITED,
+    entity: 'Contribution',
+    entityId: contribution.id,
+    beforeValue: { receivedAt: before },
+    afterValue: { receivedAt: after.toISOString() },
+    notes:
+      'The date received on the payment of ' + config.currency + amount.toFixed(2) +
+      ' for ' + contribution.member.fullName + ' (' + contribution.member.serviceNumber +
+      ') booked against ' + period + ' was corrected from ' + current + ' to ' + target +
+      '. The amount, period, payment method and receipt number were not changed.' +
+      (reason ? ' Reason: ' + reason : ''),
+  });
+
+  // The member was told one date, so correct the record rather than leave the
+  // two contradicting each other.
+  await createNotification({
+    userId: contribution.memberId,
+    type: 'CONTRIBUTION',
+    title: 'Contribution date corrected',
+    body:
+      'Your ' + config.currency + amount.toFixed(2) + ' contribution for ' + period +
+      ' is now recorded as received on ' + formatDate(after) + ' (it was recorded as ' +
+      formatDate(contribution.receivedAt) + ').',
+    link: '/contributions',
+  });
+
+  revalidatePath('/finance/contributions');
+  revalidatePath('/finance/contributions-report');
+  revalidatePath('/finance');
+  revalidatePath('/contributions');
+  revalidatePath('/dashboard');
+  revalidatePath('/group');
+  revalidatePath('/notifications');
+
+  return {
+    success: true,
+    message: 'The date received is now ' + formatDate(after) + '.',
+  };
+}
 
 const moveSchema = z.object({
   contributionId: z.string().uuid(),

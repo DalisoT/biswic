@@ -6,8 +6,17 @@ import {
   moveContributionAction,
   splitContributionAction,
   voidContributionAction,
+  editContributionDateAction,
 } from '@/server/actions/contributions';
-import { ArrowRightLeft, Split, Ban, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import {
+  ArrowRightLeft,
+  Split,
+  Ban,
+  Calendar,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
 
 interface Props {
   contributionId: string;
@@ -19,6 +28,10 @@ interface Props {
   memberName: string;
   /** The periods the member already has a payment booked against. */
   paidPeriods: { month: number; year: number }[];
+  /** The date the payment is recorded as received, as YYYY-MM-DD. */
+  receivedAtDate: string;
+  /** Today in the cooperative timezone, as YYYY-MM-DD. */
+  todayDate: string;
 }
 
 const MONTHS = [
@@ -38,7 +51,7 @@ const MONTHS = [
 
 const YEARS = [2025, 2026, 2027, 2028];
 
-type Mode = 'move' | 'split' | 'void' | null;
+type Mode = 'move' | 'split' | 'void' | 'date' | null;
 
 type ActionResult = {
   error?: string;
@@ -48,9 +61,10 @@ type ActionResult = {
 };
 
 /**
- * The three corrections a Treasurer can make to a payment on the ledger:
- * move it to another month, spread it across the months it covers, or void
- * an entry that was never a payment at all.
+ * The four corrections a Treasurer can make to a payment on the ledger: move
+ * it to another month, spread it across the months it covers, void an entry
+ * that was never a payment at all, or correct the date the money was
+ * received on.
  */
 export function ContributionAdjustControl({
   contributionId,
@@ -59,6 +73,8 @@ export function ContributionAdjustControl({
   amount,
   memberName,
   paidPeriods,
+  receivedAtDate,
+  todayDate,
 }: Props) {
   const [mode, setMode] = useState<Mode>(null);
   const [pending, startTransition] = useTransition();
@@ -157,6 +173,7 @@ export function ContributionAdjustControl({
         {button('move', 'Move month', ArrowRightLeft)}
         {button('split', 'Split', Split)}
         {button('void', 'Void', Ban)}
+        {button('date', 'Date received', Calendar)}
       </div>
 
       {mode === 'move' && (
@@ -283,6 +300,51 @@ export function ContributionAdjustControl({
             <Button type="submit" size="sm" variant="destructive" disabled={pending}>
               {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
               Void entry
+            </Button>
+            <Button type="button" size="sm" variant="ghost" onClick={close}>
+              Cancel
+            </Button>
+          </div>
+        </form>
+      )}
+
+      {mode === 'date' && (
+        <form
+          onSubmit={(e) => run(editContributionDateAction, e)}
+          className="space-y-2 rounded-md border border-input p-2"
+        >
+          <input type="hidden" name="contributionId" value={contributionId} />
+          <p className="text-[11px] text-muted-foreground">
+            The date the money was received on. It does not change what is owed
+            or what is in the kitty, only the date on the ledger and the audit
+            trail.
+          </p>
+          <div className="space-y-0.5">
+            <label
+              htmlFor={'dt-date-' + contributionId}
+              className="block text-[10px] uppercase tracking-wide text-muted-foreground"
+            >
+              Date received
+            </label>
+            <input
+              id={'dt-date-' + contributionId}
+              type="date"
+              name="receivedAt"
+              defaultValue={receivedAtDate}
+              max={todayDate}
+              required
+              className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
+            />
+          </div>
+          <input
+            name="reason"
+            placeholder="Reason (recorded in the audit log)"
+            className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
+          />
+          <div className="flex gap-1.5">
+            <Button type="submit" size="sm" disabled={pending}>
+              {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              Save date
             </Button>
             <Button type="button" size="sm" variant="ghost" onClick={close}>
               Cancel
