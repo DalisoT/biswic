@@ -79,5 +79,23 @@ counted twice the real money is **K3,300**: 31 members at K100 for November, plu
 - The platform could not be reached from the machine this document was prepared on (Vercel unreachable from this
   network), so the list is matched against the member register and the paper lists rather than a live member screen.
 
+## Recorded on the platform on 17 December 2026
+
+The chairman imported the 32-line schedule with **month 12** by mistake. Every one of the 32 rows was moved to
+**November 2026** with the platform's own **Move month** control - one `CONTRIBUTION_MOVED` audit entry each, with
+the amount, method, date received and receipt number left untouched - and Mphande George's December K100 was then
+imported as the only December row.
+
+| Screen | Now reads |
+| --- | --- |
+| November 2026 | **33 of 52 paid, K3,300 of K5,200 (63%)** - the 32 moved rows plus CHAMA J |
+| December 2026 | **1 of 52 paid, K100 (2%)** - Mphande George only |
+| Contributions report | **K21,300 collected**, K39,400 expected, K18,100 in arrears, 54% compliance, 67 members, 213 of 394 member-months paid |
+| Buckets | LAND K12,780 - BUSINESS K4,260 - SOFT_LOANS K3,195 - ADMIN K1,065 = exactly 60/20/15/5 of K21,300, the closed buckets K0, drift K0 on all six |
+
+**One thing to note.** The rows still carry **17 December 2026** as the date received, because that is the day they
+were entered and the move control deliberately leaves the date alone - the money was received earlier in the month.
+The platform has no control for editing a date after the fact. That is the next control worth building.
+
 *Prepared 17 December 2026 from the platform's member register and the July-October contribution register, and
 confirmed by the chairman on the same day.*
