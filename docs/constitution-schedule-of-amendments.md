@@ -1,5 +1,11 @@
 # Schedule of Amendments to the adopted Constitution
 
+> **These amendments have now been applied.** The adopted Constitution with all 29 amendments and
+> the consequential corrections written into it is at **docs/bylaws-consolidated-2026.md** — one
+> clean document the General Meeting can adopt with a single resolution. The covering note that
+> goes with the meeting papers is **docs/bylaws-consolidated-2026-notes.md**. This file is kept as
+> the working paper: it records the reasoning and the Act citations behind each amendment.
+
 **Against:** the Constitution of the Brothers in Service Welfare, Land & Investment Cooperative,
 adopted by the Founding General Meeting on **19 August 2026**.
 
