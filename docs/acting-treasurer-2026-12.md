@@ -6,17 +6,28 @@
 
 ## 1. Why this meeting is being called
 
-Three things are true at the same time:
+Four things are true at the same time:
 
 - The Treasurer, **NEEBA GEORGE**, and the Deputy Treasurer, **MKEMBA W**, are both out of the country.
 - **BANDA L** is acting as Treasurer and is already a signatory on the bank mandate, but nothing in the
   governing document appoints him to the office.
 - The Board stands at **four directors present in Zambia against a quorum of five**.
+- **His appointment has never been ratified by a General Meeting, and the platform itself recorded
+  that it had to be.**
 
 The governing document is the **Constitution adopted on 19 August 2026**, as amended on 12 October
 2026. The by-laws drafted for the March Annual General Meeting are **not in force**: under section
 20(2) of the Co-operative Societies Act, No. 20 of 1998, by-laws and amendments to them take effect
 only after the Registrar has registered them.
+
+**The outstanding ratification.** BANDA L was made Treasurer through the platform's member edit
+screen on **1 November 2026 at 10:39**. The audit log entry for that change reads:
+
+> Role changed: MEMBER -> TREASURER (Constitution Art. 6.4 - requires GM ratification)
+
+The General Meeting ratification the system called for has not taken place. Everything he has done
+in the office since 1 November therefore rests on an appointment that the Cooperative's own records
+say was incomplete. This meeting supplies that ratification.
 
 ## 2. What the Constitution allows
 
@@ -59,19 +70,26 @@ A General Meeting is the only body that can close the gap.
 
 ## 5. Resolution 1 — Acting Treasurer
 
-> **RESOLVED** that **BANDA L** (service number **[____]**) is appointed to **act as Treasurer** of
+> **RESOLVED** that **BANDA L** (service number **104784**) is appointed to **act as Treasurer** of
 > the Cooperative, with all the powers, duties and authority of that office, including signing on the
 > Cooperative's bank account, voting as a director of the Board, and counting towards the quorum of
 > the Board, with effect from **[DATE]**;
 >
-> and that the appointment ends on the earliest of: the return of the Treasurer, **NEEBA GEORGE**,
-> who resumes office on written notice to the Secretary; or the close of the next General Meeting.
+> and that the appointment ends on the earliest of: the return of the Treasurer, **NEEBA GEORGE**
+> (service number 106302), who resumes office on written notice to the Secretary; or the close of the
+> next General Meeting.
 >
 > Proposed by: ______________________   Seconded by: ______________________
 >
 > Votes for: ________   Votes against: ________   Abstentions: ________
 >
 > Carried: **YES / NO**
+
+**The effective date should be 1 November 2026, not the date of this meeting.** That is the day his
+role was changed, and the day the audit log recorded that the change required General Meeting
+ratification. Dating the appointment from this meeting would leave everything he has done since
+1 November unratified. If the meeting prefers to confirm the appointment only from today, it should
+say so expressly and record why.
 
 ## 6. Resolution 2 — Three Trustees
 
@@ -135,18 +153,25 @@ The acting appointment ends automatically. Two things must then be done.
 office, and the notice is filed with the minutes.
 
 **Two — BANDA L's role in the platform must be reverted**, or the Cooperative will be back to two
-Treasurers. Confirm from the minutes what his role was before he began acting, then run:
+Treasurers. His role before he began acting was **MEMBER**, and two independent records agree. The
+roster snapshot taken from the live database on 31 October 2026 lists him as MEMBER
+(biswic-august-2026/roster.tsv), and the audit log records a MEMBER_EDITED entry on 1 November 2026
+at 10:39 changing his role from MEMBER to TREASURER. He has therefore held the Treasurer role since
+1 November 2026. Run:
 
 ```sql
--- Check first: exactly one row must match
+-- Check first: this must return exactly one row, and it must be him
 SELECT "serviceNumber", "fullName", role
 FROM "User"
-WHERE "fullName" = 'BANDA L';
+WHERE "serviceNumber" = '104784';
 
--- Then revert to the role he held before he began acting
+-- Then revert to the role he held before he began acting. The guard means
+-- nothing changes unless the service number, the name and the role all still
+-- match, so this cannot touch the wrong row.
 UPDATE "User"
-SET role = '[ROLE HE HELD BEFORE]', "updatedAt" = NOW()
-WHERE "fullName" = 'BANDA L'
+SET role = 'MEMBER', "updatedAt" = NOW()
+WHERE "serviceNumber" = '104784'
+  AND "fullName" = 'BANDA L'
   AND role = 'TREASURER';
 ```
 
