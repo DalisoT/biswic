@@ -128,7 +128,6 @@ export async function clearLockoutAsAdmin(opts: {
     'SECRETARY',
     'TREASURER',
     'DEPUTY_TREASURER',
-    'FW',
     'CCD',
   ];
   if (!ALLOWED.includes(opts.actorRole)) {

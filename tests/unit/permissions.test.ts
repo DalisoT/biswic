@@ -17,6 +17,7 @@ import {
   canViewAllMembers,
   canViewReconciliation,
   canManageMembers,
+  ADJUST_BUCKET_ROLES,
 } from '../../src/lib/permissions';
 
 describe('hasAdminAccess', () => {
@@ -36,7 +37,7 @@ describe('hasAdminAccess', () => {
 
 describe('canActAs', () => {
   it('allows a user whose role passes the check', () => {
-    expect(canActAs({ role: 'FW', isAdmin: false }, canRecordContributions)).toBe(true);
+    expect(canActAs({ role: 'TREASURER', isAdmin: false }, canRecordContributions)).toBe(true);
   });
 
   it('allows an admin whose role does NOT pass the check', () => {
@@ -60,18 +61,31 @@ describe('canActAs', () => {
 });
 
 describe('role sets', () => {
-  it('excludes the Chairman from recording contributions by role alone', () => {
+  it('excludes the Chairman and the Internal Auditor from recording by role alone', () => {
     // Worth pinning: the Chairman relies on the admin override, not on the
     // role list. If someone later adds CHAIRPERSON to this list, this test
     // tells them the override is no longer the thing doing the work.
+    //
+    // The Internal Auditor is excluded deliberately. By-laws Art. 6.1(b)(d)
+    // bars it from recording, correcting or voiding a contribution, because
+    // it is the role that audits the contribution register. If this ever
+    // flips to true, the internal check has become self-review.
     expect(canRecordContributions('CHAIRPERSON')).toBe(false);
-    expect(canRecordContributions('CCD')).toBe(false);
+    expect(canRecordContributions('INTERNAL_AUDITOR')).toBe(false);
   });
 
-  it('allows the Treasurer, Deputy Treasurer and FW to record contributions', () => {
+  it('allows the Treasurer, Deputy Treasurer and CCD to record contributions', () => {
     expect(canRecordContributions('TREASURER')).toBe(true);
     expect(canRecordContributions('DEPUTY_TREASURER')).toBe(true);
-    expect(canRecordContributions('FW')).toBe(true);
+    expect(canRecordContributions('CCD')).toBe(true);
+  });
+
+  it('denies the retired Finance Warrant role', () => {
+    // FW was replaced by INTERNAL_AUDITOR. The enum value still exists in
+    // Postgres and cannot be dropped, but no user should hold it once
+    // scripts/role-fw-to-internal-auditor.sql has run.
+    expect(canRecordContributions('FW')).toBe(false);
+    expect(canViewReconciliation('FW')).toBe(false);
   });
 
   it('allows the Chairman to view all members', () => {
@@ -86,7 +100,7 @@ describe('canViewReconciliation', () => {
       'CHAIRPERSON',
       'VICE_CHAIRPERSON',
       'CCD',
-      'FW',
+      'INTERNAL_AUDITOR',
       'SECRETARY',
       'TREASURER',
       'DEPUTY_TREASURER',
@@ -114,6 +128,14 @@ describe('canViewReconciliation', () => {
     expect(canActAs({ role: 'MEMBER', isAdmin: true }, canViewReconciliation)).toBe(true);
     expect(canActAs({ role: 'MEMBER', isAdmin: false }, canViewReconciliation)).toBe(false);
     expect(canActAs({ role: 'MEMBER' }, canViewReconciliation)).toBe(false);
+  });
+});
+
+describe('ADJUST_BUCKET_ROLES', () => {
+  it('excludes the Internal Auditor, who would otherwise audit its own entries', () => {
+    expect(ADJUST_BUCKET_ROLES).not.toContain('INTERNAL_AUDITOR');
+    expect(ADJUST_BUCKET_ROLES).toContain('TREASURER');
+    expect(ADJUST_BUCKET_ROLES).toContain('CCD');
   });
 });
 

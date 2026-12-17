@@ -19,7 +19,7 @@ const STATUS_COLORS: Record<string, 'default' | 'secondary' | 'destructive' | 'o
 export default async function BusinessesPage() {
   const user = await requireUser();
 
-  const allowedRoles = ['CCD', 'BUSINESS_MEMBER', 'CHAIRPERSON', 'FW'];
+  const allowedRoles = ['CCD', 'BUSINESS_MEMBER', 'CHAIRPERSON'];
   if (!canActAsAnyRole(user, allowedRoles)) {
     redirect('/dashboard');
   }

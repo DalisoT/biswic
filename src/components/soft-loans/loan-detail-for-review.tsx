@@ -219,7 +219,7 @@ export function LoanDetailForReview({ loan, currentUserId, committee, schedule }
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {roleBadge(loan.chairApprovedAt, 'Chair (FW)', loan.applicant.id === committee.chairId ? null : myRole === 'CHAIR' ? 'CHAIR' : null)}
+              {roleBadge(loan.chairApprovedAt, 'Chair', loan.applicant.id === committee.chairId ? null : myRole === 'CHAIR' ? 'CHAIR' : null)}
               {roleBadge(loan.member1ApprovedAt, 'Member 1', loan.applicant.id === committee.member1Id ? null : myRole === 'MEMBER1' ? 'MEMBER1' : null)}
               {roleBadge(loan.member2ApprovedAt, 'Member 2', loan.applicant.id === committee.member2Id ? null : myRole === 'MEMBER2' ? 'MEMBER2' : null)}
             </div>

@@ -129,7 +129,7 @@ export async function signInAction(
       return {
         error:
           'Your account is not currently in good standing. Members must have at least one paid contribution to access the platform. ' +
-          'Please contact the Treasurer (FW) to record your payment, or reach out to the Chairperson if you believe this is an error.',
+          'Please contact the Treasurer, the Deputy Treasurer or the Chair of Capital Development to record your payment, or reach out to the Chairperson if you believe this is an error.',
       };
     }
   }

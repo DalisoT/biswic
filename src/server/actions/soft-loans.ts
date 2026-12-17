@@ -88,7 +88,7 @@ export async function previewLoanScheduleAction(
 }
 
 // ---------------------------------------------------------------------------
-// Officer actions (Lending Sub-Committee, Treasurer / FW)
+// Officer actions (Lending Sub-Committee, Treasurer)
 // ---------------------------------------------------------------------------
 
 const approveSchema = z.object({
@@ -244,21 +244,20 @@ export async function recordRepaymentAction(formData: FormData) {
 }
 
 /**
- * Run the monthly default-detection pass manually. The Deputy Treasurer / FW
- * runs this on the 6th of each month (when the salary-deducted repayments
- * have cleared). Once a Supabase cron is wired up, this can be replaced by
+ * Run the monthly default-detection pass manually. The Deputy Treasurer runs
+ * this on the 6th of each month (when the salary-deducted repayments have
+ * cleared). The Internal Auditor may not run it (by-laws Art. 6.1(b)(d)). Once a Supabase cron is wired up, this can be replaced by
  * a scheduled call to detectDefaults().
  */
 export async function detectDefaultsAction() {
   const user = await requireUser();
   if (
     !hasAdminAccess(user) &&
-    user.role !== 'FW' &&
     user.role !== 'TREASURER' &&
     user.role !== 'DEPUTY_TREASURER' &&
     user.role !== 'CHAIRPERSON'
   ) {
-    return { error: 'Only the FW, Treasurer, Deputy Treasurer, or Chair may run this.' };
+    return { error: 'Only the Treasurer, Deputy Treasurer or Chairperson may run this.' };
   }
   try {
     const result = await detectDefaults(new Date(), user.id);

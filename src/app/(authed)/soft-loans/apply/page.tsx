@@ -114,7 +114,7 @@ export default function ApplyForLoanPage() {
               />
               <Label htmlFor="conflictDeclared" className="text-xs leading-snug">
                 I declare that a Lending Sub-Committee member is a member of my immediate family
-                (Constitution Art. 5.5(h)). The Chairperson (FW) will be required to countersign this application.
+                (by-laws Art. 6.8(h)). The Chair of the Lending Sub-Committee will be required to countersign this application.
               </Label>
             </div>
           </CardContent>

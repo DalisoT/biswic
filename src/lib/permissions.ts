@@ -10,6 +10,9 @@ export const ROLES = {
   CHAIRPERSON: 'CHAIRPERSON',
   VICE_CHAIRPERSON: 'VICE_CHAIRPERSON',
   CCD: 'CCD',
+  // Legacy enum value. The Finance Warrant role was replaced by INTERNAL_AUDITOR
+  // (by-laws Art. 6.1(b)); no user holds FW once scripts/role-fw-to-internal-auditor.sql
+  // has been run. The value stays because it is a real Postgres enum and cannot be dropped.
   FW: 'FW',
   SECRETARY: 'SECRETARY',
   TREASURER: 'TREASURER',
@@ -31,7 +34,7 @@ export const OFFICER_ROLES: Role[] = [
   ROLES.CHAIRPERSON,
   ROLES.VICE_CHAIRPERSON,
   ROLES.CCD,
-  ROLES.FW,
+  ROLES.INTERNAL_AUDITOR,
   ROLES.SECRETARY,
   ROLES.TREASURER,
   ROLES.DEPUTY_TREASURER,
@@ -42,21 +45,20 @@ export const OFFICER_ROLES: Role[] = [
 export const RECORD_CONTRIBUTION_ROLES: Role[] = [
   ROLES.TREASURER,
   ROLES.DEPUTY_TREASURER,
-  ROLES.FW,
+  ROLES.CCD,
 ];
 
 export const VIEW_ALL_MEMBERS_ROLES: Role[] = [
   ROLES.TREASURER,
   ROLES.DEPUTY_TREASURER,
-  ROLES.FW,
   ROLES.CCD,
+  ROLES.INTERNAL_AUDITOR,
   ROLES.CHAIRPERSON,
   ROLES.SECRETARY,
   ROLES.TRUSTEE,
 ];
 
 export const VIEW_AUDIT_LOG_ROLES: Role[] = [
-  ROLES.FW,
   ROLES.CHAIRPERSON,
   ROLES.TRUSTEE,
   ROLES.INTERNAL_AUDITOR,
@@ -65,7 +67,7 @@ export const VIEW_AUDIT_LOG_ROLES: Role[] = [
 export const MANAGE_LAND_ROLES: Role[] = [ROLES.CCD, ROLES.LSC_MEMBER];
 export const MANAGE_BUSINESS_ROLES: Role[] = [ROLES.CCD, ROLES.BUSINESS_MEMBER];
 export const MANAGE_EVENTS_ROLES: Role[] = [ROLES.CHAIRPERSON, ROLES.SECRETARY, ROLES.IT_COMMS_LEAD];
-export const MANAGE_DOCUMENTS_ROLES: Role[] = [ROLES.CHAIRPERSON, ROLES.SECRETARY, ROLES.FW, ROLES.CCD];
+export const MANAGE_DOCUMENTS_ROLES: Role[] = [ROLES.CHAIRPERSON, ROLES.SECRETARY, ROLES.CCD];
 export const ADD_MEMBERS_ROLES: Role[] = [ROLES.CHAIRPERSON, ROLES.SECRETARY];
 
 /**
@@ -77,10 +79,7 @@ export const ADD_MEMBERS_ROLES: Role[] = [ROLES.CHAIRPERSON, ROLES.SECRETARY];
  * month, not something a member needs on their dashboard. Plain members see
  * the kitty allocation and nothing about drift or ledger entry counts.
  */
-export const VIEW_RECONCILIATION_ROLES: Role[] = [
-  ...OFFICER_ROLES,
-  ROLES.INTERNAL_AUDITOR,
-];
+export const VIEW_RECONCILIATION_ROLES: Role[] = [...OFFICER_ROLES];
 
 /**
  * Who may move money between buckets.
@@ -89,7 +88,9 @@ export const VIEW_RECONCILIATION_ROLES: Role[] = [
  * job and never a member's. The platform owner reaches it through the admin
  * override.
  */
-export const ADJUST_BUCKET_ROLES: Role[] = [...OFFICER_ROLES];
+// The Internal Auditor must never move money between funds: it would be auditing
+// its own entries (by-laws Art. 6.1(b)(d)).
+export const ADJUST_BUCKET_ROLES: Role[] = OFFICER_ROLES.filter((r) => r !== ROLES.INTERNAL_AUDITOR);
 
 /**
  * Who may see the administration expenses.
@@ -97,7 +98,7 @@ export const ADJUST_BUCKET_ROLES: Role[] = [...OFFICER_ROLES];
  * Officers and the internal auditor. These are the committee's books: what the
  * cooperative spent, on what, and when.
  */
-export const VIEW_EXPENSES_ROLES: Role[] = [...OFFICER_ROLES, ROLES.INTERNAL_AUDITOR];
+export const VIEW_EXPENSES_ROLES: Role[] = [...OFFICER_ROLES];
 export const POST_MEETING_MINUTES_ROLES: Role[] = [ROLES.SECRETARY];
 
 /**
@@ -226,7 +227,7 @@ export function roleLabel(role: Role | string): string {
     CHAIRPERSON: 'Chairperson',
     VICE_CHAIRPERSON: 'Vice-Chairperson',
     CCD: 'Chair of Capital Development',
-    FW: 'Finance Warrant',
+    FW: 'Finance Warrant (retired)',
     SECRETARY: 'Secretary',
     TREASURER: 'Treasurer',
     DEPUTY_TREASURER: 'Deputy Treasurer',

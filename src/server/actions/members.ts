@@ -519,7 +519,6 @@ export async function clearMemberLockAction(
     'SECRETARY',
     'TREASURER',
     'DEPUTY_TREASURER',
-    'FW',
     'CCD',
   ];
   if (!user.isAdmin && !ALLOWED.includes(user.role)) {

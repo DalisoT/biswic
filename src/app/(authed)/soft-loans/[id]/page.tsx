@@ -114,7 +114,7 @@ export default async function SoftLoanDetailPage({ params }: { params: { id: str
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <SigBlock label="Chair (FW)" ts={loan.chairApprovedAt} />
+              <SigBlock label="Chair" ts={loan.chairApprovedAt} />
               <SigBlock label="Member 1" ts={loan.member1ApprovedAt} />
               <SigBlock label="Member 2" ts={loan.member2ApprovedAt} />
             </div>

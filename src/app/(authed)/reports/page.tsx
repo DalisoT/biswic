@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic';
 export default async function ReportsPage() {
   const user = await requireUser();
 
-  const allowedRoles = ['FW', 'CHAIRPERSON', 'TREASURER', 'DEPUTY_TREASURER'];
+  const allowedRoles = ['INTERNAL_AUDITOR', 'CHAIRPERSON', 'TREASURER', 'DEPUTY_TREASURER'];
   if (!canActAsAnyRole(user, allowedRoles)) {
     redirect('/dashboard');
   }

@@ -23,7 +23,7 @@ const STATUS_COLORS: Record<string, 'default' | 'secondary' | 'destructive' | 'o
 export default async function LandPage() {
   const user = await requireUser();
 
-  const allowedRoles = ['CCD', 'LSC_MEMBER', 'CHAIRPERSON', 'FW'];
+  const allowedRoles = ['CCD', 'LSC_MEMBER', 'CHAIRPERSON'];
   if (!canActAsAnyRole(user, allowedRoles)) {
     redirect('/dashboard');
   }

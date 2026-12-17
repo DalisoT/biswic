@@ -15,7 +15,6 @@ const OFFICER_ROLES = [
   'SECRETARY',
   'TREASURER',
   'DEPUTY_TREASURER',
-  'FW',
   'CCD',
 ];
 

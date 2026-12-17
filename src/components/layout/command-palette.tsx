@@ -68,7 +68,7 @@ const ACTION_PAGES: PageItem[] = [
     label: 'Import payroll',
     icon: Coins,
     section: 'Finance',
-    roles: ['TREASURER', 'DEPUTY_TREASURER', 'FW'],
+    roles: ['TREASURER', 'DEPUTY_TREASURER', 'CCD'],
   },
 ];
 

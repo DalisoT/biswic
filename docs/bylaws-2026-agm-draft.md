@@ -43,13 +43,14 @@ docs/bylaws-2026-agm-draft-notes.md.
 
 | Article | Blank | Fill in with |
 | --- | --- | --- |
-| 1.6 | **[ADDRESS]** | the street address of the registered office |
 | 4.5 | **[PERCENTAGE]** | the share of net surplus carried to the Reserve Fund |
 
 Everything else is settled. Eligibility is the whole Zambia Defence Forces; meetings may be held
-online; the Annual General Meeting is in March; the area of operation is the whole Republic of Zambia;
-the entrance fee and the annual membership fee are both nil; the land gate is K50,000 and the business
-gate is K40,000.
+online; the Annual General Meeting is in March; the registered office is 1 Commando Unit, WO's and
+SGT's Mess Single Quarters; the area of operation is the whole Republic of Zambia; the entrance fee
+and the annual membership fee are both nil; the land gate is K50,000 and the business gate is
+K40,000. Contributions may be recorded by the Treasurer, the Deputy Treasurer and the Chair of
+Capital Development.
 
 The Reserve Fund percentage is deliberately left open. The Act does not prescribe one, and the
 District Co-operative Office should be asked what they expect before the meeting.
@@ -106,10 +107,9 @@ earned or accumulated.
 (a credit union), it does not take deposits, and it is not subject to the deposit-taking and cash
 reserve rules that apply to such societies.
 
-**1.6 Registered Office.** The registered office of the Cooperative is at **[ADDRESS]**, being the
-address of the Chair of Capital Development (service number 106759) as recorded in the membership
-register. The Board may change the registered office by resolution, and shall notify the Registrar of
-every change.
+**1.6 Registered Office.** The registered office of the Cooperative is at **1 Commando Unit, WO's
+and SGT's Mess Single Quarters**. The Board may change the registered office by resolution, and shall
+notify the Registrar of every change.
 
 **1.7 Area of Operation.** The area of operation of the Cooperative is **the whole Republic of
 Zambia**.
@@ -207,9 +207,9 @@ the amounts in Article 10.5(g) after set-off.
 two-thirds (2/3) majority at a General Meeting, with at least 60 days' written notice to all members.
 
 **3.6 Correction of Contribution Records.** A contribution record that has been entered wrongly may
-be corrected only by the Treasurer or the Deputy Treasurer, and only through the controls the
-Cooperative provides for that purpose. **The Internal Auditor may not make or authorise a
-correction.** Every correction shall
+be corrected only by the **Treasurer, the Deputy Treasurer or the Chair of Capital Development**, and
+only through the controls the Cooperative provides for that purpose. **The Internal Auditor may not
+make or authorise a correction.** Every correction shall
 
 a. state the reason for the correction;
 b. record the value before and the value after;

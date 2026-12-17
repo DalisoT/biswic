@@ -119,7 +119,7 @@ export async function notifyAdmins(input: {
         { isAdmin: true },
         { role: { in: [
           'CHAIRPERSON', 'VICE_CHAIRPERSON', 'SECRETARY', 'TREASURER',
-          'DEPUTY_TREASURER', 'FW', 'WELFARE_OFFICER', 'INTERNAL_AUDITOR',
+          'DEPUTY_TREASURER', 'WELFARE_OFFICER', 'INTERNAL_AUDITOR',
           'IT_COMMS_LEAD',
         ] } },
       ],
