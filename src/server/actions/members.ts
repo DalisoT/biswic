@@ -445,7 +445,7 @@ export async function updateMemberAction(formData: FormData): Promise<UpdateMemb
   const auditNotes: string[] = [];
   if (roleChanged) {
     auditNotes.push(
-      `Role changed: ${before.role} -> ${after.role} (Constitution Art. 6.4 - requires GM ratification)`,
+      `Role changed: ${before.role} -> ${after.role} (Constitution Art. 6.2 - requires GM ratification)`,
     );
   }
   if (joining.changed) {
