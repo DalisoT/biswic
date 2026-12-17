@@ -4,17 +4,21 @@
 # One service number per line; the amount after the comma is optional (default K100).
 # Lines starting with # are ignored by the importer.
 #
+# CONFIRMED by the chairman on 17 December 2026:
+#   line 11 'The Treasure'  -> 104784 BANDA L, treasurer from 1 November 2026
+#   lines 3 and 32 'sgt Ngoma' -> the same man, 106324. The second line was a slip
+#   on the paper list and has been left out, so the real money is K3,300 and not
+#   the K3,400 written on the list.
+#
 # CHAMA J (104865) is deliberately NOT in this file: he is paid up through
 #   November already (his September K300 was credited forward to Sep/Oct/Nov
 #   on 4 November 2026).
 # MPHANDE GEORGE (105734) paid K200: this file carries his November K100; his
 #   December K100 goes in as a one-line import for month 12.
 #
-# Two readings to confirm with the chairman (see the list document):
-#   line 11 'The Treasure'  -> 104784 BANDA L, treasurer from 1 November 2026.
-#   line 32 'sgt Ngoma'     -> 106324 NGOMA C, the same man as line 3. If he is
-#                               the same man the importer skips the second line
-#                               as already paid and says so on the result screen.
+# 32 lines, 32 members: 31 at K100 for November, plus Mphande George's November
+#   K100. November books K3,200; with his December K100 the month received is
+#   K3,300.
 #
 105152,100
 105065,100
@@ -46,6 +50,5 @@
 105370,100
 105046,100
 104760,100
-106324,100
 105734,100
 106366,100

@@ -6,13 +6,22 @@
 The import schedule for the platform is `docs/november-2026-contribution-schedule.txt`; Mphande George's December
 share is `docs/december-2026-mphande-schedule.txt`.
 
+## Confirmed by the chairman on 17 December 2026
+
+1. **Line 11 "The Treasure" is BANDA L, 104784** - the Treasurer from 1 November 2026. The register has carried two
+   Treasurer posts since then: 106302 NEEBA GEORGE and 104784 BANDA L, and line 10 already carries Neeba George.
+2. **Lines 3 and 32 are the same man, 106324 NGOMA C.** The second line was a slip on the paper list.
+
+**That second answer is worth K100.** The paper list states a grand total of K3,400, but with one Ngoma line
+counted twice the real money is **K3,300**: 31 members at K100 for November, plus Mphande George's K200.
+
 ## The list
 
 | # | As written on the paper list | Service number | Name as the platform holds it | Amount | Note |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The vice Chairman | 105152 | FWOLOSHI T | K100 | Vice Chairman |
 | 2 | Sgt chisenga A | 105065 | CHISENGA ABEL | K100 | |
-| 3 | Sgt Ngoma c | 106324 | NGOMA C | K100 | only Ngoma on the register |
+| 3 | Sgt Ngoma c | 106324 | NGOMA C | K100 | |
 | 4 | Sgt Kamanga | 105294 | KAMANGA E | K100 | |
 | 5 | Sgt siame A | 106593 | SIAME A | K100 | |
 | 6 | Sgt kapita s | 105358 | KAPITA S | K100 | CPL on the register |
@@ -20,7 +29,7 @@ share is `docs/december-2026-mphande-schedule.txt`.
 | 8 | Sgt mutambo s | 106010 | MUTAMBO S | K100 | CPL on the register |
 | 9 | Sgt changwe m | 104905 | CHANGWE M | K100 | |
 | 10 | Ssgt neeba G | 106302 | NEEBA GEORGE | K100 | Treasurer |
-| 11 | The Treasure | 104784 | BANDA L | K100 | **reading to confirm** - treasurer from 1 November 2026 |
+| 11 | The Treasure | 104784 | BANDA L | K100 | Treasurer from 1 November 2026 - confirmed |
 | 12 | Ssgt Ngombe B | 106312 | NG'OMBE B | K100 | |
 | 13 | Sgt Tembo R | 106759 | RICHARD TEMBO | K100 | |
 | 14 | The Chairman | 106147 | MWANSA M J | K100 | Chairman |
@@ -41,29 +50,19 @@ share is `docs/december-2026-mphande-schedule.txt`.
 | 29 | Ssgt chama j | 104865 | CHAMA J | - | **not to be booked** - paid in advance through November already |
 | 30 | Sgt chirwa j | 105046 | CHIRWA J | K100 | |
 | 31 | Sgt Akapelwa A | 104760 | AKAPELWA A | K100 | |
-| 32 | sgt Ngoma | 106324 | NGOMA C | K100 | **reading to confirm** - same service number as line 3 |
+| 32 | sgt Ngoma | 106324 | NGOMA C | K100 | **the same man as line 3** - a slip on the paper list, booked once |
 | 33 | sgt MPhande | 105734 | Mphande George | K200 | split: November K100 + December K100 |
 | 34 | Sgt ngandu R | 106366 | NKANDU R | K100 | the paper lists spell it NKANDU |
 | 35 | *(empty)* | - | - | - | nothing on the paper |
 
 ## The money
 
-The paper list states a grand total of **K3,400** for November. That is 32 lines of K100 plus Mphande George's K200,
-with Chama J left out because his November was already credited forward from his September K300 on 4 November 2026.
-
-| Reading | Distinct money | Distinct payers |
-| --- | --- | --- |
-| Line 11 is BANDA L, and lines 3 and 32 are the same man | **K3,300** | 31 (plus Mphande) |
-| Line 11 is BANDA L, and the second Ngoma is a different man | **K3,400** | 32 (plus Mphande) |
-| Line 11 is NEEBA GEORGE (same as line 10) | **K3,200** | 30 (plus Mphande) |
-
-There is **one Ngoma** on the register (106324) and the register has carried **two Treasurer posts since 1 November
-2026** (106302 NEEBA GEORGE and 104784 BANDA L). Those two facts are what the two readings turn on.
-
-A precedent for the Treasurer line is on the October paper list, which carries both `SSgt Neeba G` and
-`Treasurer (106302 NEEBA GEORGE)`; the platform booked that month from 28 distinct paper payers plus BANDA L's
-payment (moved to October on 2 November 2026) plus CHAMA J's September advance, which is how it reached 30 rows
-and K3,000.
+| | |
+| --- | --- |
+| November, on the ledger | 32 rows, **K3,200** (31 members at K100, plus Mphande George's November K100) |
+| December, on the ledger | 1 row, **K100** (Mphande George's second half) |
+| **Total received for the month** | **K3,300** |
+| As written on the paper list | K3,400 - one Ngoma line was counted twice |
 
 ## Notes for the record
 
@@ -73,9 +72,12 @@ and K3,000.
   (split into September, October and November on 4 November 2026).
 - The importer **skips members who already have that month recorded** and reports them on the result screen, so a
   repeated service number is visible immediately rather than silently double-booked.
+- The import carries **no receipt number**, so every row lands with a blank receipt. That is safe: the blank-receipt
+  uniqueness bug was fixed on 4 December 2026.
 - The last live reading of the November screen (4 November 2026) showed **1 of 52 paid, K100**. Anything recorded
   since then will show up as already paid when the schedule is imported.
-- The platform could not be reached from the machine this document was prepared on (Vercel unreachable), so the
-  list is matched against the member register and the paper lists rather than a live member screen.
+- The platform could not be reached from the machine this document was prepared on (Vercel unreachable from this
+  network), so the list is matched against the member register and the paper lists rather than a live member screen.
 
-*Prepared 17 December 2026 from the platform's member register and the July-October contribution register.*
+*Prepared 17 December 2026 from the platform's member register and the July-October contribution register, and
+confirmed by the chairman on the same day.*
