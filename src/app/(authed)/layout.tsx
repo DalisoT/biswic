@@ -1,4 +1,6 @@
 import { requireUser } from '@/lib/auth/require-user';
+import { redirect } from 'next/navigation';
+import { hasAcceptedCurrentTerms } from '@/lib/consent';
 import { Sidebar } from '@/components/layout/sidebar';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { TopBar } from '@/components/layout/topbar';
@@ -11,6 +13,12 @@ export default async function AuthedLayout({
   children: React.ReactNode;
 }) {
   const user = await requireUser();
+
+  // Terms acceptance gate. A member who has not accepted the current version is
+  // sent to /accept-terms before any page renders.
+  if (!(await hasAcceptedCurrentTerms(user.id))) {
+    redirect('/accept-terms');
+  }
 
   const unreadCount = await prisma.notification.count({
     where: { userId: user.id, read: false },

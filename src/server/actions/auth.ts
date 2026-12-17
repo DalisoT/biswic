@@ -26,10 +26,12 @@ import {
   clearFailedLogins,
 } from '@/lib/auth/auth-attempts';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
+import { TERMS_VERSION, TERMS_TITLE } from '@/lib/legal';
 
 const signInSchema = z.object({
   serviceNumber: z.string().min(1, 'Service number is required.'),
   password: z.string().min(1, 'Password is required.'),
+  acceptTerms: z.string().nullish(),
 });
 
 const resetSchema = z.object({
@@ -62,6 +64,13 @@ export async function signInAction(
   });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? 'Invalid input.' };
+  }
+
+  // The Terms and Conditions must be accepted before a session is created.
+  // The acceptance is written to the audit log on success, which is the record
+  // the Data Protection Act, No. 3 of 2021 s.15(4) requires us to be able to show.
+  if (parsed.data.acceptTerms !== 'on') {
+    return { error: 'You must read and accept the Terms and Conditions to sign in.' };
   }
 
   const serviceNumber = parsed.data.serviceNumber.toUpperCase().trim();
@@ -161,6 +170,16 @@ export async function signInAction(
 
   // 4. Success
   await clearFailedLogins(user.id);
+  await logAudit({
+    userId: user.id,
+    action: AUDIT_ACTIONS.TERMS_ACCEPTED,
+    entity: 'User',
+    entityId: user.id,
+    afterValue: { document: 'terms-and-conditions', version: TERMS_VERSION },
+    ipAddress,
+    userAgent,
+    notes: 'Accepted ' + TERMS_TITLE + ' version ' + TERMS_VERSION,
+  });
   await logAudit({
     userId: user.id,
     action: AUDIT_ACTIONS.LOGIN,

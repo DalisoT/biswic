@@ -33,6 +33,7 @@ function LoginPageInner() {
 
   const [serviceNumber, setServiceNumber] = useState('');
   const [password, setPassword] = useState('');
+  const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -43,6 +44,7 @@ function LoginPageInner() {
       const fd = new FormData();
       fd.set('serviceNumber', serviceNumber);
       fd.set('password', password);
+      fd.set('acceptTerms', accepted ? 'on' : '');
       const res = await signInAction(fd);
       if (res?.error) {
         setError(res.error);
@@ -103,6 +105,27 @@ function LoginPageInner() {
                 />
               </div>
 
+              <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 p-3">
+                <input
+                  id="acceptTerms"
+                  type="checkbox"
+                  checked={accepted}
+                  onChange={(e) => setAccepted(e.target.checked)}
+                  disabled={pending}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-navy-700"
+                  required
+                />
+                <Label htmlFor="acceptTerms" className="text-xs font-normal leading-snug">
+                  I have read and accept the{' '}
+                  <a href="/terms" target="_blank" rel="noopener" className="underline text-navy-700">
+                    Terms and Conditions, Privacy Notice and Disclaimers
+                  </a>
+                  . I understand the Cooperative is not a bank, and that no land plot, business
+                  return, soft loan or payout is guaranteed. I may withdraw my acceptance at any
+                  time by writing to the Secretary.
+                </Label>
+              </div>
+
               {error && (
                 <div className="flex items-start gap-2 p-3 bg-destructive/10 text-destructive rounded-md text-sm">
                   <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
@@ -110,7 +133,7 @@ function LoginPageInner() {
                 </div>
               )}
 
-              <Button type="submit" className="w-full" disabled={pending}>
+              <Button type="submit" className="w-full" disabled={pending || !accepted}>
                 {pending ? 'Signing in…' : 'Sign In'}
               </Button>
 
