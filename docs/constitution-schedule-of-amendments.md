@@ -135,15 +135,16 @@ that takes everything is likely to be refused as ultra vires.
 changed by a General Meeting vote on **12 October 2026** — but Article 12.1(d) requires every
 amendment to be recorded in **Schedule C**, and Schedule C is still marked "to be updated".
 
-**So one of two things is true, and the General Meeting must decide which:**
+**Settled.** The Chairman confirmed on 17 December 2026 that the General Meeting did pass the
+change on 12 October 2026. So:
 
-- **The October amendment was validly passed.** Then the table in Article 4.1 is out of date, the
-  amendment must be recorded in Schedule C, and Article 5 is dead letter (see Amendment 8).
-- **The October amendment was not validly passed or recorded.** Then the Constitution stands as
-  adopted, and the **platform is allocating money against a split the members never agreed** —
-  which would put the whole 60/20/15/5 bucket position in question.
+- the table in Article 4.1 is out of date and must be replaced with the 60/20/15/5 table below;
+- **Article 5 is dead letter** (Amendment 8) — the Funeral and Medical funds are closed, so the
+  K8,000 funeral and K3,000 medical promises can no longer be met;
+- **the platform's 60/20/15/5 split is constitutionally valid**, and the K21,300 in the buckets
+  stands on a resolution the members actually passed.
 
-This is the single most important thing to settle before filing anything.
+The replacement text below is therefore the operative one.
 
 **If the amendment is confirmed, replace 4.1 with:**
 
@@ -475,7 +476,33 @@ anything is filed.
 
 | No. | Date | Article | Amendment | Passed by | Registered |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 12 Oct 2026 | 4.1, 5 | Funeral Support and Medical Emergency funds closed; Education Levy closed; Soft Loans Fund opened at 15%; Land raised to 60%; Admin set at 5% | General Meeting | to confirm |
+| 1 | 12 Oct 2026 | 4.1, 5 | Funeral Support and Medical Emergency funds closed; Education Levy closed; Soft Loans Fund opened at 15%; Land raised to 60%; Admin set at 5% | General Meeting, 12 October 2026 | Incorporated into the by-laws filed for registration |
+
+> **A note on "Registered".** Section 20(2) says an amendment takes effect only after the
+> Registrar registers it. The Cooperative has never been registered, so there was no Registrar to
+> register the October resolution with. **That is not a problem — it is an advantage.** The by-laws
+> filed with the application for registration are the first registered version, so the October
+> change goes in from the start as part of the original by-laws. It does not need to be registered
+> as an amendment. Schedule C should record it as "incorporated into the by-laws filed for
+> registration on [date]".
+
+### Amendment 29 — Article 1.3(b), the objects
+
+**Problem.** Article 1.3(b) states one of the objects of the Cooperative as "To provide **capped
+welfare support** to members and their immediate family in cases of death or medical emergency."
+With the Funeral and Medical funds closed (Amendment 7), that object can no longer be carried out.
+An objects clause promising something the Cooperative cannot deliver is the first thing a member
+will point at after a death in the family.
+
+**Replace 1.3(b) with:**
+
+> b. To provide welfare support to members and their immediate family in cases of death or medical
+> emergency, **if and only if a welfare fund is open under Article 4.1 and Article 5**. No welfare
+> fund is open at the date of registration.
+
+**Also replace 1.3(a)** — "To pool monthly contributions from members through payroll deduction" —
+with "To pool monthly contributions from members, by payroll deduction where available and by
+direct deposit otherwise", because Article 10.2 already lets a retired member pay by direct deposit.
 
 ---
 
@@ -513,9 +540,9 @@ Constitution.** Whatever that draft was, it is not this document.
 
 ## Part E — What to do, in order
 
-1. **Decide the bucket question** (Amendment 7). Was the 12 October 2026 change validly passed? If
-   yes, record it in Schedule C. If no, the platform's 60/20/15/5 split has no constitutional basis
-   and the whole K21,300 bucket position must be revisited.
+1. ~~Decide the bucket question.~~ **Settled** — the General Meeting passed the 60/20/15/5 change on
+   12 October 2026, so the platform's bucket position is constitutionally valid. Record it in
+   Schedule C as Amendment 1 (Amendment 28).
 2. **Fill the four placeholders** (Part C).
 3. **Take the amendments to the District Co-operative Office** before the General Meeting, and ask
    them specifically whether the Registrar will accept Article 2.6 (no share capital, contributions
