@@ -207,9 +207,9 @@ the amounts in Article 10.5(g) after set-off.
 two-thirds (2/3) majority at a General Meeting, with at least 60 days' written notice to all members.
 
 **3.6 Correction of Contribution Records.** A contribution record that has been entered wrongly may
-be corrected only by the **Treasurer, the Deputy Treasurer or the Chair of Capital Development**, and
-only through the controls the Cooperative provides for that purpose. **The Internal Auditor may not
-make or authorise a correction.** Every correction shall
+be corrected only by the **Treasurer (including an acting Treasurer), the Deputy Treasurer or the
+Chair of Capital Development**, and only through the controls the Cooperative provides for that
+purpose. **The Internal Auditor may not make or authorise a correction.** Every correction shall
 
 a. state the reason for the correction;
 b. record the value before and the value after;
@@ -435,7 +435,9 @@ total).
 
 **6.4 Bank Signatories.** All withdrawals from the Cooperative's bank account require two signatures
 from the following four authorised signatories: the Chairperson, the Chair of Capital Development,
-the Treasurer and the Deputy Treasurer.
+the Treasurer and the Deputy Treasurer. Where a person is appointed to act in an office under
+Article 6.11, that person signs in place of the officer he acts for, and is a signatory for as long
+as the acting appointment lasts.
 
 a. For operating transactions (administration expenses, member refunds, loan disbursements):
    Chairperson + Treasurer, or Chairperson + Deputy Treasurer in the Treasurer's absence.
@@ -520,6 +522,41 @@ e. **IT and Communications Lead** — appointed by the Board, responsible for th
 A member may hold a sub-committee seat and a Board seat at the same time, except that the Internal
 Auditor may not hold any other office, and may not sit on any sub-committee that authorises
 expenditure.
+
+**6.11 Acting Officers and Casual Vacancies.**
+
+(a) Article 6.1(c)(b) applies first. Where an officer is absent, incapacitated or the office is
+vacant, and the office has no Deputy, or the Deputy is himself absent or incapacitated, the Board
+may by resolution appoint a member to act in that office. The resolution shall be recorded in the
+minutes with the reason for the appointment and the expected duration.
+
+(b) Where the Board cannot reach the quorum in Article 6.0 because of the absence, the Chairperson
+may appoint a member to act in writing. The appointment shall be reported to the next Board meeting
+and to the next General Meeting, and ends if the General Meeting does not ratify it.
+
+(c) An acting officer has all the powers, duties and authority of the office, including signing on
+the Cooperative's bank account where the holder of that office is a signatory, and is a director of
+the Board for the purposes of voting and of the quorum in Article 6.0.
+
+(d) An acting appointment ends on the earliest of:
+
+- the return of the substantive officer, who resumes office on written notice to the Secretary;
+- the close of the next General Meeting; or
+- six (6) months from the date of appointment.
+
+The Board may renew an acting appointment once, for a further period not exceeding three (3)
+months, and the renewal shall be recorded in the minutes.
+
+(e) A member appointed to act in an office may not hold any other office that the holder of that
+office is barred from holding concurrently under this Article, and the Internal Auditor may not be
+appointed to act in any office.
+
+(f) A casual vacancy in any office is filled by election at the next General Meeting, whether an
+Annual General Meeting or a Special General Meeting. The member elected holds office for the
+remainder of the term of the officer he replaces.
+
+(g) Nothing in this Article permits the Board to fill a casual vacancy by appointment, or permits
+an acting appointment to run beyond the term of the office.
 
 ---
 

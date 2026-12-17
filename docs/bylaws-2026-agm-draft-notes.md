@@ -52,6 +52,7 @@ Everything in this table was in the Constitution adopted on 19 August 2026 and i
 | **Article 5, Education, Training and Advisory Services** | Section 10(b)(ii) — the Registrar registers by-laws only if they make adequate provision for education, training and advisory services to members. This uses the learning programme the Cooperative already runs. |
 | **6.9 Remuneration** | Required by the Schedule. |
 | **6.10 Sub-Committees and Appointed Offices** | The platform has a Land Search Committee, a Business Sub-Committee, a Finance Sub-Committee, a Lending Sub-Committee, an Internal Auditor and an IT and Communications Lead. Not one of them appeared in the Constitution. |
+| **6.11 Acting Officers and Casual Vacancies** | Neither the 2026 Constitution nor this draft said what happens when an officer is away and his Deputy is away as well. In December 2026 the Treasurer and the Deputy Treasurer were both out of the country, a member acted as Treasurer with no provision behind him, and the Board stood at four directors present against a quorum of five. |
 | **7.6 Attendance**, **7.7 Minutes and Action Items** | The platform records attendance and tracks action items with an owner and a due date. The Constitution only stated a duty. |
 | **8.9 Land Register**, **9.6 Business Records** | The platform tracks land opportunities, purchases and plots, and business transactions and decisions. |
 | **10.7 Exit Statement** | Every exit needs a written statement. See docs/member-exit-accounting.md. |
@@ -104,9 +105,19 @@ month**, so the K40,000 business gate is close to **four years away** — still 
 that Article 9.2 measures uncommitted reserves after a six-month operating buffer, not the Business
 Seed Fund alone, so the real figure is somewhat better than that.
 
+**5.6 The acting-officer article.** Article 6.11 was added on 17 December 2026, after the Treasurer
+and the Deputy Treasurer were both out of the country at the same time. The 2026 Constitution
+provided only that the Deputy Treasurer steps into the Treasurer's role on absence, incapacity or
+vacancy, so when the Deputy was away too there was nothing to fall back on, and the Board stood at
+four directors present against a quorum of five. The meeting should confirm that an acting officer
+holds the full office, including a Board vote and a place in the quorum, because without that the
+Board cannot act at all while two directors are abroad. The same article requires a casual vacancy
+to be filled by election at the next General Meeting, and forbids the Board from filling one by
+appointment.
+
 ---
 
-## 6. Settled, and the two blanks left
+## 6. Settled, and the one blank left
 
 | Article | Settled as |
 | --- | --- |
@@ -120,7 +131,6 @@ Seed Fund alone, so the real figure is somewhat better than that.
 
 | Article | Blank still open | Fill in with |
 | --- | --- | --- |
-| 1.6 | **[ADDRESS]** | the street address of the registered office, being the address of the Chair of Capital Development (service 106759) |
 | 4.5 | **[PERCENTAGE]** | the share of net surplus carried to the Reserve Fund — ask the District Co-operative Office, the Act does not prescribe one |
 
 ---
