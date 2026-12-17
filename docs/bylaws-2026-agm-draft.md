@@ -39,23 +39,25 @@ docs/bylaws-2026-agm-draft-notes.md.
 > been registered with the Registrar**. Until the Registrar registers these, the Constitution adopted
 > on 19 August 2026 remains the governing document of the Cooperative.
 
-### Blanks to fill before the meeting
+### Blanks still to fill before the meeting
 
 | Article | Blank | Fill in with |
 | --- | --- | --- |
-| 2.1 | **[UNIT NAME]** | the unit whose serving and retired members may join |
-| 7.1 | **[VENUE]** | the venue of the monthly meeting |
-| 7.3 | **[MONTH]** | the month of the Annual General Meeting |
-| 1.6 | **[ADDRESS]** | the registered office |
-| 1.7 | **[DISTRICT / PROVINCE]** | the area of operation |
-| 2.7 | **K[AMOUNT]** | the entrance fee, or the word "nil" |
-| 2.7 | **K[AMOUNT]** | the annual membership fee, or the word "nil" |
+| 1.6 | **[ADDRESS]** | the street address of the registered office |
 | 4.5 | **[PERCENTAGE]** | the share of net surplus carried to the Reserve Fund |
+
+Everything else is settled. Eligibility is the whole Zambia Defence Forces; meetings may be held
+online; the Annual General Meeting is in March; the area of operation is the whole Republic of Zambia;
+the entrance fee and the annual membership fee are both nil; the land gate is K50,000 and the business
+gate is K40,000.
+
+The Reserve Fund percentage is deliberately left open. The Act does not prescribe one, and the
+District Co-operative Office should be asked what they expect before the meeting.
 
 ### The resolution
 
 > **RESOLVED** that the Annual General Meeting of the Brothers in Service Welfare, Land and
-> Investment Co-operative Society Limited, held on **[DATE]** at **[VENUE]**, **adopts these by-laws
+> Investment Co-operative Society Limited, held on **[DATE]**, **adopts these by-laws
 > as the by-laws of the Cooperative**, replacing the Constitution adopted on 19 August 2026 in its
 > entirety, and authorises the Chairperson of this meeting and the Secretary to sign **four (4)
 > copies** and to present them, with the application for registration, to the Registrar of
@@ -104,19 +106,20 @@ earned or accumulated.
 (a credit union), it does not take deposits, and it is not subject to the deposit-taking and cash
 reserve rules that apply to such societies.
 
-**1.6 Registered Office.** The registered office of the Cooperative is at **[ADDRESS]**. The Board may
-change the registered office by resolution, and shall notify the Registrar of every change.
+**1.6 Registered Office.** The registered office of the Cooperative is at **[ADDRESS]**, being the
+address of the Chair of Capital Development (service number 106759) as recorded in the membership
+register. The Board may change the registered office by resolution, and shall notify the Registrar of
+every change.
 
-**1.7 Area of Operation.** The area of operation of the Cooperative is **[DISTRICT / PROVINCE]**, and
-any part of the Republic of Zambia in which the Cooperative acquires land or carries on a business
-approved by the General Meeting.
+**1.7 Area of Operation.** The area of operation of the Cooperative is **the whole Republic of
+Zambia**.
 
 ---
 
 ## Article 2 — Membership
 
-**2.1 Eligibility.** Membership is open to serving and retired members of **[UNIT NAME]** who are in
-good standing, and to the next of kin of a member who has died.
+**2.1 Eligibility.** Membership is open to serving and retired members of the **Zambia Defence
+Forces**, of any unit, who are in good standing, and to the next of kin of a member who has died.
 
 **2.2 Admission.** A candidate shall:
 
@@ -173,11 +176,11 @@ c. a member's interest is **not attachable** by a court for the member's debts, 
 d. the Cooperative has a **lien** over a member's interest for any debt due from that member to the
    Cooperative, and may **set off** any such debt against any amount payable to the member.
 
-**2.7 Entrance Fee and Annual Membership Fee.** The entrance fee is **K[AMOUNT]**, payable on
-admission. The annual membership fee is **K[AMOUNT]**, payable on admission and on each anniversary
-of admission, and is in addition to the monthly contribution in Article 3.1. The Board may remit
-either in a case of hardship, with reasons recorded in the minutes. An entrance fee is not
-refundable.
+**2.7 Entrance Fee and Annual Membership Fee.** The entrance fee is **nil** and no entrance fee is
+payable on admission. The annual membership fee is **nil** and no annual membership fee is payable.
+The only payment a member owes is the monthly contribution in Article 3.1. The General Meeting may
+introduce an entrance fee or an annual membership fee by resolution, and shall record the amount in
+Schedule C.
 
 ---
 
@@ -204,8 +207,9 @@ the amounts in Article 10.5(g) after set-off.
 two-thirds (2/3) majority at a General Meeting, with at least 60 days' written notice to all members.
 
 **3.6 Correction of Contribution Records.** A contribution record that has been entered wrongly may
-be corrected only by the Treasurer, the Deputy Treasurer or the Finance Warrant, and only through the
-controls the Cooperative provides for that purpose. Every correction shall
+be corrected only by the Treasurer or the Deputy Treasurer, and only through the controls the
+Cooperative provides for that purpose. **The Internal Auditor may not make or authorise a
+correction.** Every correction shall
 
 a. state the reason for the correction;
 b. record the value before and the value after;
@@ -290,7 +294,7 @@ out in the year, including the number of members who completed modules.
 
 **6.0 Board of Directors.** The Cooperative is governed by a **Board of Directors** (referred to in
 these by-laws as "the Board", and in earlier documents as "the Committee"), comprising the
-Chairperson, the Vice-Chairperson, the Chair of Capital Development, the Finance Warrant, the
+Chairperson, the Vice-Chairperson, the Chair of Capital Development, the Internal Auditor, the
 Secretary, the Treasurer, the Deputy Treasurer and three (3) Trustees. The terms of office are those
 in Article 6.2. The quorum of the Board is five (5) directors.
 
@@ -300,8 +304,8 @@ in Article 6.2. The quorum of the Board is five (5) directors.
 - Vice-Chairperson
 - Chair of Capital Development (CCD) — a directly elected executive officer with specific authority
   over land acquisition, asset development, and collective business ventures
-- Finance Warrant (FW) — a directly elected executive officer who heads the Finance Sub-Committee,
-  with overall responsibility for the financial integrity of the Cooperative
+- Internal Auditor — a directly elected executive officer responsible for the independent internal
+  check of the Cooperative's accounts, records and internal controls
 - Secretary
 - Treasurer
 - Deputy Treasurer
@@ -322,7 +326,8 @@ owned land, and the establishment, oversight and winding-up of collective busine
 - present the annual Capital Development Plan to the General Meeting within 30 days of the start of
   each financial year;
 - be a co-signatory on the Cooperative's bank account for transactions related to land purchase,
-  subdivision costs and business capital (in addition to the Chairperson, the FW and the Treasurer);
+  subdivision costs and business capital (in addition to the Chairperson, the Treasurer and the
+  Deputy Treasurer);
 - report quarterly to the General Meeting on land and business activities, including a Capital
   Development Progress Report;
 - maintain a separate Capital Register listing all land, buildings and business assets owned by the
@@ -337,54 +342,56 @@ projects.
 (e) A CCD may be removed from office only by a two-thirds (2/3) majority at a General Meeting
 specifically called for that purpose, with the agenda item clearly stated in the notice.
 
-(f) The CCD may not simultaneously hold the office of Chairperson, FW, Treasurer, Deputy Treasurer
-or Secretary. The CCD may hold a Trustee seat concurrently if elected, but shall not chair the
-Trustees.
+(f) The CCD may not simultaneously hold the office of Chairperson, Internal Auditor, Treasurer,
+Deputy Treasurer or Secretary. The CCD may hold a Trustee seat concurrently if elected, but shall not
+chair the Trustees.
 
-**6.1(b) Finance Warrant (FW) — Special Provisions.**
+**6.1(b) Internal Auditor — Special Provisions.**
 
-(a) The FW is a directly elected executive officer of the Cooperative, equal in standing to the
-Chairperson and the CCD. The FW heads the Finance Sub-Committee and has overall responsibility for
-the financial integrity of the Cooperative.
+(a) The Internal Auditor is a directly elected executive officer of the Cooperative, equal in
+standing to the Chairperson and the CCD. The Internal Auditor is the independent check on the
+Cooperative's finances, and is not subordinate to the Chairperson or to any other officer in matters
+falling within the Internal Auditor's mandate.
 
-(b) The FW's mandate covers: financial planning, budgeting, bookkeeping oversight, bank account
-management, internal control, monthly financial reporting, audit preparation, and custody of the
-Cooperative's financial records.
+(b) The Internal Auditor's mandate covers: inspecting the books of account, the contribution
+register, the fund allocation register, the loan register, the administration expenses and the audit
+log; checking the monthly reconciliation of each fund against its transactions; examining the
+internal controls and reporting any weakness; and reporting to the Board and to the General Meeting.
 
-(c) The FW shall:
+(c) The Internal Auditor shall:
 
-- chair the Finance Sub-Committee, comprising the FW, the Treasurer and the Deputy Treasurer;
-- present the annual budget to the General Meeting within 30 days of the start of each financial
-  year;
-- be a co-signatory on the Cooperative's bank account for all transactions (in addition to the
-  Chairperson, the CCD and the Treasurer);
-- prepare and present monthly financial statements to the Board and to the General Meeting;
-- liaise with the external auditor and ensure the annual audit is completed and presented at the
-  Annual General Meeting;
-- maintain the Master Cash Book and the fund allocation register, with monthly reconciliation to the
-  bank statement;
-- authorise routine operating payouts up to K1,000 per transaction, with the two-signature rule in
-  Article 6.4;
-- investigate any financial irregularity and report findings to the Board within 7 days;
-- recommend financial policies (reserve targets, investment instruments, dividend rules) to the
-  General Meeting.
+- inspect every fund reconciliation before the month is closed, and report any unexplained difference
+  to the Board immediately;
+- examine the administration expenses at least quarterly;
+- review the audit log for any change that was not made through the controls in Article 3.6;
+- report to the Board at least quarterly, and to every Annual General Meeting;
+- report any suspected fraud, theft or irregularity to the Board and to the Chairperson immediately,
+  and may report it to the General Meeting if the Board does not act;
+- recommend internal control policies to the Board.
 
-(d) The FW is elected by simple majority at the Annual General Meeting and holds office for a term of
-two (2) years, renewable once. The two-year term is to ensure continuity of financial controls across
+(d) **The Internal Auditor shall not sign on the Cooperative's bank account, shall not authorise or
+approve any payment or expenditure, shall not record, correct or void a contribution, shall not
+adjust an allocation between funds, and shall not approve a loan.** The Internal Auditor checks the
+work; the Internal Auditor does not do the work. This separation is not optional and may not be
+waived by the Board.
+
+(e) The Internal Auditor is elected by simple majority at the Annual General Meeting and holds office
+for a term of two (2) years, renewable once. The two-year term is to ensure continuity across
 multiple audit cycles.
 
-(e) An FW may be removed from office only by a two-thirds (2/3) majority at a General Meeting
-specifically called for that purpose, with the agenda item clearly stated in the notice.
+(f) An Internal Auditor may be removed from office only by a two-thirds (2/3) majority at a General
+Meeting specifically called for that purpose, with the agenda item clearly stated in the notice.
 
-(f) The FW may not simultaneously hold the office of Chairperson, CCD, Treasurer or Secretary. The FW
-may hold a Trustee seat concurrently if elected, but shall not chair the Trustees. The FW and the
-Treasurer are distinct offices — the FW is the head of the finance function; the Treasurer is the
-operational bookkeeper.
+(g) The Internal Auditor may not simultaneously hold any other office in the Cooperative, and may not
+sit on the Lending Sub-Committee or on any sub-committee that authorises expenditure.
 
-(g) The FW shall have no less than 5 years' experience in bookkeeping, accounting, banking or a
-related financial discipline. Where a candidate lacks this, the FW must complete a basic bookkeeping
-course within 6 months of election, at the cost of the Cooperative from the Administration and Audit
-fund.
+(h) The Internal Auditor shall have no less than 5 years' experience in bookkeeping, accounting,
+banking, auditing or a related financial discipline. Where a candidate lacks this, the Internal
+Auditor must complete a basic bookkeeping and internal control course within 6 months of election, at
+the cost of the Cooperative from the Administration and Audit fund.
+
+(i) Nothing in this Article limits the annual external audit under Article 11.3, which remains
+independent of the Internal Auditor.
 
 **6.1(c) Deputy Treasurer.**
 
@@ -400,14 +407,15 @@ for a term of one (1) year, renewable.
 - step into the Treasurer's role in the event of absence, incapacity or vacancy, until a new Treasurer
   is elected.
 
-(c) The Deputy Treasurer may not simultaneously hold the office of Chairperson, CCD, FW or Secretary.
+(c) The Deputy Treasurer may not simultaneously hold the office of Chairperson, CCD, Internal Auditor
+or Secretary.
 
-**6.2 Election and Terms.** The Board (including the CCD and the FW) is elected by simple majority at
-the Annual General Meeting. The CCD and the FW are elected for two-year terms as provided in Articles
-6.1(a)(d) and 6.1(b)(d). The Treasurer, Deputy Treasurer, Secretary and Trustees are elected for
-one-year terms. No member may hold the same office for more than three (3) consecutive one-year
-terms, except the CCD and the FW, whose maximum tenure is two consecutive two-year terms (four years
-in total).
+**6.2 Election and Terms.** The Board is elected by simple majority at the Annual General Meeting. The
+CCD and the Internal Auditor are elected for two-year terms as provided in Articles 6.1(a)(d) and
+6.1(b)(e). The Treasurer, Deputy Treasurer, Secretary and Trustees are elected for one-year terms. No
+member may hold the same office for more than three (3) consecutive one-year terms, except the CCD
+and the Internal Auditor, whose maximum tenure is two consecutive two-year terms (four years in
+total).
 
 **6.3 Duties of Officers.**
 
@@ -416,27 +424,28 @@ in total).
 - **Vice-Chairperson** — deputizes the Chairperson, and oversees such member-support activities as
   the Board may from time to time establish.
 - **Chair of Capital Development (CCD)** — owns the land and business agenda (Article 6.1(a)).
-- **Finance Warrant (FW)** — owns the finance function and heads the Finance Sub-Committee (Article
-  6.1(b)).
+- **Internal Auditor** — owns the independent internal check of the accounts and of the internal
+  controls (Article 6.1(b)).
 - **Secretary** — minutes, correspondence, monthly statements, custody of the Cooperative's documents.
-- **Treasurer** — operational bookkeeping, daily cash management, payment processing; reports to the
-  FW.
+- **Treasurer** — heads the finance function, chairs the Finance Sub-Committee, operational
+  bookkeeping, daily cash management and payment processing.
 - **Deputy Treasurer** — assistant bookkeeper, contributions register, receipts and vouchers;
   deputizes the Treasurer (Article 6.1(c)).
 - **Trustees** — oversight, conflict resolution, co-sign bank withdrawals.
 
-**6.4 Bank Signatories.** All withdrawals from the Cooperative's bank account require two signatures,
-as follows:
+**6.4 Bank Signatories.** All withdrawals from the Cooperative's bank account require two signatures
+from the following four authorised signatories: the Chairperson, the Chair of Capital Development,
+the Treasurer and the Deputy Treasurer.
 
 a. For operating transactions (administration expenses, member refunds, loan disbursements):
-   Chairperson + Treasurer, or Chairperson + FW in the Treasurer's absence, or Chairperson + Deputy
-   Treasurer in the absence of both the Treasurer and the FW.
+   Chairperson + Treasurer, or Chairperson + Deputy Treasurer in the Treasurer's absence.
 b. For land and business transactions (land purchase, subdivision costs, business capital, asset
-   purchase): Chairperson + Chair of Capital Development (CCD), or FW + CCD if specifically
+   purchase): Chairperson + Chair of Capital Development (CCD), or Treasurer + CCD if specifically
    authorised by the Board.
 c. For all other transactions (investments, fixed deposits, Treasury Bills, transfers between
-   funds): Chairperson + FW, or CCD + FW if specifically authorised by the Board.
+   funds): Chairperson + Treasurer, or CCD + Treasurer if specifically authorised by the Board.
 d. Single-signature withdrawals are prohibited under all circumstances.
+e. **The Internal Auditor is not a signatory to the bank account.**
 
 **6.5 Withdrawal Limits.**
 
@@ -447,7 +456,7 @@ d. Single-signature withdrawals are prohibited under all circumstances.
 - Land purchases and business investments above K20,000 — require a General Meeting resolution and
   dual sign-off (Chairperson + CCD)
 - Investments, fixed deposits and Treasury Bills above K20,000 — require a General Meeting resolution
-  and dual sign-off (Chairperson + FW)
+  and dual sign-off (Chairperson + Treasurer)
 
 **6.6 Authority Limits of the CCD.**
 
@@ -458,15 +467,15 @@ b. The CCD may not unilaterally commit the Cooperative to any purchase above K5,
    purchase agreement, or open any business. All such actions require Board approval and, where
    applicable, General Meeting approval under Articles 8.3 and 9.1.
 
-**6.7 Authority Limits of the FW.**
+**6.7 Authority Limits of the Treasurer.**
 
-a. The FW may, without further Board approval, authorise expenditure up to K1,000 per transaction for
-   routine operating costs (stationery, bank charges, audit fees, communication costs), provided the
-   expenditure is reported at the next Board meeting.
-b. The FW may, jointly with another authorised signatory under Article 6.4, sign routine operating
-   payouts up to K1,000.
-c. The FW may not unilaterally commit the Cooperative to any purchase above K1,000, approve any
-   payout above K1,000, or commit the Cooperative to any loan, investment or contract. All such
+a. The Treasurer may, without further Board approval, authorise expenditure up to K1,000 per
+   transaction for routine operating costs (stationery, bank charges, audit fees, communication
+   costs), provided the expenditure is reported at the next Board meeting.
+b. The Treasurer may, jointly with another authorised signatory under Article 6.4, sign routine
+   operating payouts up to K1,000.
+c. The Treasurer may not unilaterally commit the Cooperative to any purchase above K1,000, approve
+   any payout above K1,000, or commit the Cooperative to any loan, investment or contract. All such
    actions require Board approval and, where applicable, General Meeting approval.
 
 **6.8 Soft Loans.** The Cooperative may lend to members from the Soft Loans Fund on the following
@@ -501,31 +510,28 @@ a. **Land Search Committee** — chaired by the CCD, and responsible for identif
    under Article 8.
 b. **Business Sub-Committee** — chaired by the CCD, and responsible for each collective business under
    Article 9.
-c. **Finance Sub-Committee** — chaired by the FW, comprising the FW, the Treasurer and the Deputy
-   Treasurer.
+c. **Finance Sub-Committee** — chaired by the Treasurer, comprising the Treasurer, the Deputy
+   Treasurer and two other members appointed by the Board.
 d. **Lending Sub-Committee** — three (3) members, responsible for approving loans under Article
-   6.8(e).
-e. **Internal Auditor** — appointed by the General Meeting, and not an officer of the Board. The
-   Internal Auditor may inspect the audit log, the fund reconciliation and the administration
-   expenses, and shall report to the Board and to the Annual General Meeting. The Internal Auditor
-   may not record contributions or authorise expenditure.
-f. **IT and Communications Lead** — appointed by the Board, responsible for the Cooperative's
+   6.8(e). The Internal Auditor may not sit on it.
+e. **IT and Communications Lead** — appointed by the Board, responsible for the Cooperative's
    electronic platform, its notices to members, and its events.
 
 A member may hold a sub-committee seat and a Board seat at the same time, except that the Internal
-Auditor may not hold any other office.
+Auditor may not hold any other office, and may not sit on any sub-committee that authorises
+expenditure.
 
 ---
 
 ## Article 7 — Meetings
 
-**7.1 Monthly Meeting.** Held on the first Saturday of each month at **[VENUE]**. Quorum is one-third
-(1/3) of members.
+**7.1 Monthly Meeting.** Held on the first Saturday of each month, online or in person as the notice
+of the meeting states. Quorum is one-third (1/3) of members.
 
 **7.2 Quarterly General Meeting.** Held in March, June, September and December. Reviews finances,
 land and business progress, the state of the Soft Loans Fund, and votes on major issues.
 
-**7.3 Annual General Meeting (AGM).** Held in **[MONTH]**. Receives the audited accounts and the
+**7.3 Annual General Meeting (AGM).** Held in **March**. Receives the audited accounts and the
 auditor's report, elects the Board, reviews these by-laws, and receives the report on education and
 training under Article 5.4 and the report of the Internal Auditor.
 
@@ -548,6 +554,11 @@ which it is due. Action items outstanding at the next meeting shall be carried f
 **7.8 Records of Meetings.** The minutes, the attendance record and the action items of every meeting
 are part of the books of the Cooperative and shall be kept with the other records under Article 11.1.
 
+**7.9 Online Meetings.** Any meeting under this Article may be held **online, in person, or both**, as
+the notice of the meeting states. The notice shall give the joining details for an online meeting, or
+the venue for a meeting held in person. A member who participates online is present at the meeting,
+counts towards the quorum, and may vote. Participating online is not voting by proxy.
+
 ---
 
 ## Article 8 — Land Acquisition and Subdivision
@@ -565,7 +576,7 @@ metres per portion).
 a. a recommendation from the Land Search Committee with title deeds, survey diagram, valuation report
    and zoning confirmation;
 b. approval by a two-thirds (2/3) majority of members at a General Meeting; and
-c. at least **K150,000** in available reserves (Land and Capital Reserve and Business Seed Fund
+c. at least **K50,000** in available reserves (Land and Capital Reserve and Business Seed Fund
    combined).
 
 **8.4 Subdivision.** Upon purchase, the land shall be subdivided into **one equal residential portion
@@ -610,7 +621,7 @@ is part of the books of the Cooperative.
 one or more collective businesses.
 
 **9.2 Minimum Reserve Threshold.** No business shall be started unless the Cooperative has at least
-**K80,000** in uncommitted reserves after retaining a 6-month operating buffer.
+**K40,000** in uncommitted reserves after retaining a 6-month operating buffer.
 
 **9.3 Business Committee.** A separate sub-committee of 3 to 5 members shall be elected to manage each
 business, with quarterly reporting to the General Meeting.
@@ -746,10 +757,11 @@ Registrar of Co-operatives**.
 financial year, submit to the Minister a report on the activities of the Cooperative during that year,
 and such other information as the Minister may require.
 
-**11.6 Internal Audit.** The Internal Auditor appointed under Article 6.10(e) shall examine the
-fund reconciliation, the audit log and the administration expenses at least quarterly, and shall
-report to the Board and to the Annual General Meeting. The Internal Auditor shall report any
-irregularity to the Board immediately.
+**11.6 Internal Audit.** The Internal Auditor elected under Article 6.1(b) shall examine the fund
+reconciliation, the audit log and the administration expenses at least quarterly, and shall report to
+the Board and to the Annual General Meeting. The Internal Auditor shall report any irregularity to
+the Board and to the Chairperson immediately. The Internal Auditor does not keep the books and may
+not authorise expenditure; that separation is set out in Article 6.1(b)(d).
 
 **11.7 Reconciliation.** The balance of every fund shall be reconciled monthly against the record of
 transactions in that fund. Any difference between the two shall be investigated and explained in
@@ -856,14 +868,14 @@ indicated they will attend, shall be recorded.
 
 ## Article 15 — Adoption and Signatures
 
-**Adoption.** These by-laws are adopted by the Annual General Meeting held on **[DATE]** at
-**[VENUE]**, and replace the Constitution adopted on 19 August 2026 in its entirety. They are signed
-in four (4) copies for registration.
+**Adoption.** These by-laws are adopted by the Annual General Meeting held on **[DATE]**, and
+replace the Constitution adopted on 19 August 2026 in its entirety. They are signed in four (4)
+copies for registration.
 
 | | |
 | --- | --- |
 | CHAIRPERSON OF THE GENERAL MEETING | SECRETARY |
-| TREASURER | FINANCE WARRANT |
+| TREASURER | INTERNAL AUDITOR |
 | CHAIR OF CAPITAL DEVELOPMENT | TRUSTEE 1 |
 | TRUSTEE 2 | TRUSTEE 3 |
 | DATE | PLACE |

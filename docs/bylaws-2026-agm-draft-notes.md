@@ -66,7 +66,7 @@ Everything in this table was in the Constitution adopted on 19 August 2026 and i
 | Subject | 2026 Constitution | This draft | Why |
 | --- | --- | --- | --- |
 | Two-signature threshold | K5,000 | **K1,000** | The platform enforces K1,000. Two documents that disagree about who can move money is a control failure, not a technicality. |
-| FW routine authority | K5,000 | **K1,000** | Same. |
+| Routine operating authority | K5,000 (Finance Warrant) | **K1,000** (Treasurer) | The Finance Warrant is gone; the Treasurer now heads finance. |
 | Attendance | "9 out of 12 monthly meetings" | **75% required, below 50% referred for review** | The same rule, expressed the way the platform measures it. |
 | Admission | No lock | **No admission until the Cooperative is registered** | The platform enforces it and section 25 of the Act supports it. It lifts automatically on registration, with no further resolution. |
 | Rights before the first payment | Silent | **No rights until the first contribution is recorded** | The platform gates sign-in on it. Section 25 says a member's rights begin only after the membership amount is paid. |
@@ -78,47 +78,50 @@ Everything in this table was in the Constitution adopted on 19 August 2026 and i
 
 ## 5. Decisions the Annual General Meeting should confirm
 
-**5.1 The 30% / 70% exit split — and that it is a softening.** Unchanged from the amendments. The
-2026 Constitution gave a withdrawing member no cash refund at all and took everything from an
-expelled member. These by-laws pay 30% in both cases. Say this out loud before the vote.
+**5.1 The 30% / 70% exit split — and that it is a softening.** The 2026 Constitution gave a
+withdrawing member no cash refund at all and took everything from an expelled member. These by-laws
+pay 30% in both cases. Say this out loud before the vote.
 
-**5.2 The K1,000 two-signature threshold.** The old Constitution said K5,000; the platform enforces
+**5.2 The Internal Auditor replacing the Finance Warrant.** The Finance Warrant co-signed every bank
+transaction, authorised spending and could record contributions. The Internal Auditor may do none of
+those things. Article 6.1(b)(d) says so expressly and says the separation may not be waived by the
+Board. The meeting should understand that this is a deliberate removal of power from one officer, and
+that only the Treasurer and the Deputy Treasurer can now record a contribution.
+
+**5.3 The K1,000 two-signature threshold.** The old Constitution said K5,000; the platform enforces
 K1,000. The draft follows the platform. If the meeting prefers K5,000, the platform's threshold has to
 be raised to match — otherwise the by-laws permit something the software refuses.
 
-**5.3 The entrance fee and the annual membership fee.** Either set amounts or write "nil". Leaving it
-silent is what caused the problem in the first place.
-
-**5.4 The Reserve Fund percentage.** The Act does not prescribe one. Ask the District Co-operative
-Office what they expect before the meeting.
-
-**5.5 Locking a member out until the first contribution.** Article 2.3 gives a member no rights until
+**5.4 Locking a member out until the first contribution.** Article 2.3 gives a member no rights until
 the first contribution is recorded. Section 25 of the Act supports it, and the platform already does
 it, but the meeting should confirm it rather than discover it later.
 
-**5.6 Whether the K150,000 land gate and the K80,000 business gate are still realistic.** As at
-17 December 2026 the Land and Capital Reserve held about **K12,780** and the Cooperative had collected
-about **K21,300** in total since July. At roughly K3,900 a month coming in, of which 60% goes to land,
-the Land and Capital Reserve grows by about **K2,300 a month** — which puts the K150,000 gate about
-**five years away**. Either the target comes down, the contribution goes up, or the membership grows.
-That is a strategy decision, and the by-laws should carry whatever the meeting decides.
+**5.5 The reserve gates.** Now K50,000 for land and K40,000 for a business. As at 17 December 2026 the
+Land and Capital Reserve held about **K12,780** and grows by roughly **K2,300 a month** at the current
+collection rate, so the land gate is about **sixteen months away** rather than the five years the old
+K150,000 figure implied. The Business Seed Fund held about **K4,260** and grows by roughly **K780 a
+month**, so the K40,000 business gate is close to **four years away** — still a long way off. Note
+that Article 9.2 measures uncommitted reserves after a six-month operating buffer, not the Business
+Seed Fund alone, so the real figure is somewhat better than that.
 
 ---
 
-## 6. The blanks to fill before the meeting
+## 6. Settled, and the two blanks left
 
-| Article | Blank | Fill in with |
+| Article | Settled as |
+| --- | --- |
+| 2.1 | Serving and retired members of the **Zambia Defence Forces**, of any unit |
+| 7.1, 7.9 | Meetings may be held **online, in person, or both**; a member participating online is present, counts towards quorum, and may vote |
+| 7.3 | The Annual General Meeting is held in **March** |
+| 1.7 | Area of operation is **the whole Republic of Zambia** |
+| 2.7 | Entrance fee **nil**; annual membership fee **nil** |
+| 8.3 | Land gate **K50,000** |
+| 9.2 | Business gate **K40,000** |
+
+| Article | Blank still open | Fill in with |
 | --- | --- | --- |
-| 2.1 | [UNIT NAME] | the unit whose serving and retired members may join |
-| 7.1 | [VENUE] | the venue of the monthly meeting |
-| 7.3 | [MONTH] | the month of the Annual General Meeting |
-| 1.6 | [ADDRESS] | the registered office |
-| 1.7 | [DISTRICT / PROVINCE] | the area of operation |
-| 2.7 | K[AMOUNT] | the entrance fee, or "nil" |
-| 2.7 | K[AMOUNT] | the annual membership fee, or "nil" |
-| 4.5 | [PERCENTAGE] | the share of net surplus carried to the Reserve Fund |
-| 8.3 | K150,000 | the land reserve gate, if the meeting changes it |
-| 9.2 | K80,000 | the business reserve gate, if the meeting changes it |
+| 1.6 | **[ADDRESS]** | the street address of the registered office, being the address of the Chair of Capital Development (service 106759) |
+| 4.5 | **[PERCENTAGE]** | the share of net surplus carried to the Reserve Fund — ask the District Co-operative Office, the Act does not prescribe one |
 
 ---
 
