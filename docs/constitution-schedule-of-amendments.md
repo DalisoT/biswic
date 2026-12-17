@@ -2,7 +2,9 @@
 
 > **These amendments have now been applied.** The adopted Constitution with all 29 amendments and
 > the consequential corrections written into it is at **docs/bylaws-consolidated-2026.md** — one
-> clean document the General Meeting can adopt with a single resolution. The covering note that
+> clean document the General Meeting can adopt with a single resolution. A later draft at
+> **docs/bylaws-2026-agm-draft.md** restates the by-laws against current practice and removes the
+> obsolete provisions; that is the document now intended for the Annual General Meeting. The covering note that
 > goes with the meeting papers is **docs/bylaws-consolidated-2026-notes.md**. This file is kept as
 > the working paper: it records the reasoning and the Act citations behind each amendment.
 

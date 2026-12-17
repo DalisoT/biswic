@@ -2,6 +2,11 @@
 
 **Short name: BISWIC**
 
+> **SUPERSEDED AS THE MEETING DOCUMENT.** A later draft — **docs/bylaws-2026-agm-draft.md** —
+> restates these by-laws against what the Cooperative actually does today, removes the provisions
+> that are no longer true, and is the document intended for the Annual General Meeting. Keep this
+> file as the record of what the 29 amendments did to the Constitution of 19 August 2026.
+
 These are the by-laws of the Cooperative. They are the Constitution adopted by the Founding General
 Meeting on **19 August 2026**, as amended by the General Meeting held on **[DATE]** under Article 12,
 and are intended for registration as the by-laws of a primary co-operative society under the
