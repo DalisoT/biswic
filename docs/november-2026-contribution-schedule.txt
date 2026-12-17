@@ -1,0 +1,51 @@
+# BISWIC - November 2026 contributions (chairman's welfare-warriors paper list)
+# Import with: month 11, year 2026, date received = <date the money was received>,
+# payment method = CASH / MOBILE MONEY / PAYROLL_DEDUCTION / BANK_TRANSFER.
+# One service number per line; the amount after the comma is optional (default K100).
+# Lines starting with # are ignored by the importer.
+#
+# CHAMA J (104865) is deliberately NOT in this file: he is paid up through
+#   November already (his September K300 was credited forward to Sep/Oct/Nov
+#   on 4 November 2026).
+# MPHANDE GEORGE (105734) paid K200: this file carries his November K100; his
+#   December K100 goes in as a one-line import for month 12.
+#
+# Two readings to confirm with the chairman (see the list document):
+#   line 11 'The Treasure'  -> 104784 BANDA L, treasurer from 1 November 2026.
+#   line 32 'sgt Ngoma'     -> 106324 NGOMA C, the same man as line 3. If he is
+#                               the same man the importer skips the second line
+#                               as already paid and says so on the result screen.
+#
+105152,100
+105065,100
+106324,100
+105294,100
+106593,100
+105358,100
+106691,100
+106010,100
+104905,100
+106302,100
+104784,100
+106312,100
+106759,100
+106147,100
+104797,100
+106641,100
+104879,100
+105399,100
+106180,100
+106075,100
+105716,100
+106708,100
+105257,100
+104914,100
+105801,100
+106288,100
+105099,100
+105370,100
+105046,100
+104760,100
+106324,100
+105734,100
+106366,100
