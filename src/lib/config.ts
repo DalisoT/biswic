@@ -105,7 +105,7 @@ export const config = {
   totalProjectedLandAcquisitionHectares: { min: 1, max: 2 },
   totalProjectedLandPlotsPerHectare: 45, // ~450 sqm per plot
 
-  // Soft Loans (Constitution Art. 5.5)
+  // Soft Loans (Constitution Art. 6.8)
   softLoans: {
     maxPrincipal: 3000,            // K3,000 per member at any one time (Art. 5.5(c)(i))
     maxTermMonths: 6,              // 6-month max term (Art. 5.5(c)(ii))

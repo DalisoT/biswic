@@ -36,7 +36,7 @@ export default async function SoftLoanDefaultsPage() {
           Defaulted Soft Loans
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Constitution Art. 5.5(f): a loan is in default after 2 missed monthly payments. Defaulted
+          Constitution Art. 6.8(f): a loan is in default after 2 missed monthly payments. Defaulted
           members are ineligible for new loans; their welfare payouts may be offset by the
           outstanding balance with their written consent; the case is referred to the Committee.
         </p>

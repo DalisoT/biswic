@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * Soft Loans server actions (Constitution Art. 5.5)
+ * Soft Loans server actions (Constitution Art. 6.8)
  * ----------------------------------------------------------------------------
  * Member actions: apply, view my loans, view outstanding.
  * Officer actions: approve, reject, disburse, record repayment.

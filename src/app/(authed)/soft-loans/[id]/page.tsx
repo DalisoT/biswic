@@ -68,7 +68,7 @@ export default async function SoftLoanDetailPage({ params }: { params: { id: str
               Loan in default
             </CardTitle>
             <CardDescription>
-              {missedCount} repayment{missedCount !== 1 ? 's' : ''} missed. Constitution Art. 5.5(f): you are
+              {missedCount} repayment{missedCount !== 1 ? 's' : ''} missed. Constitution Art. 6.8(f): you are
               ineligible for new soft loans. The outstanding balance must be cleared before a new
               loan is issued. The case has been referred to the Committee.
             </CardDescription>
@@ -108,7 +108,7 @@ export default async function SoftLoanDetailPage({ params }: { params: { id: str
           <CardHeader>
             <CardTitle className="text-base">Lending Sub-Committee approvals</CardTitle>
             <CardDescription>
-              Constitution Art. 5.5(d): {config.softLoans.requiredApprovals} of 3 required. If the
+              Constitution Art. 6.8(e): {config.softLoans.requiredApprovals} of 3 required. If the
               applicant is a Sub-Committee member, the other {config.softLoans.requiredApprovals} must approve.
             </CardDescription>
           </CardHeader>

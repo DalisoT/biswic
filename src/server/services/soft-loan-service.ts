@@ -1,5 +1,5 @@
 /**
- * Soft Loan Service (Constitution Art. 5.5)
+ * Soft Loan Service (Constitution Art. 6.8)
  * ----------------------------------------------------------------------------
  * Sacred rules (S7):
  *   S7a - Member must be active 6+ months, not in arrears, no outstanding
@@ -225,7 +225,7 @@ export async function applyForLoan(input: ApplyForLoanInput) {
 }
 
 // ---------------------------------------------------------------------------
-// Sub-Committee approval (Constitution Art. 5.5(d))
+// Sub-Committee approval (Constitution Art. 6.8(e))
 // ---------------------------------------------------------------------------
 
 export type LendingApproverRole = 'CHAIR' | 'MEMBER1' | 'MEMBER2';
@@ -583,7 +583,7 @@ export async function recordRepayment(input: RecordRepaymentInput) {
 }
 
 // ---------------------------------------------------------------------------
-// Default detection (Constitution Art. 5.5(f))
+// Default detection (Constitution Art. 6.8(f))
 // ---------------------------------------------------------------------------
 // Sacred rule S7c: a loan is in default after 2 missed monthly payments.
 // Defaults also: ineligible for new loans (enforced in checkLoanEligibility),
@@ -668,7 +668,7 @@ export async function detectDefaults(
           relatedEntityType: 'SoftLoan',
           relatedEntityId: loan.id,
           status: 'COMMITTEE_REVIEW',
-          notes: `Loan defaulted: ${reason}. Applicant: ${loan.applicant.serviceNumber} ${loan.applicant.fullName}. Outstanding balance: K${Number(loan.balance).toFixed(2)}. Per Constitution Art. 5.5(f), the Committee must decide on (i) ineligibility for new loans (already enforced in checkLoanEligibility), (ii) welfare offset, and (iii) escalation to the Dispute Resolution Panel if repayment cannot be agreed.`,
+          notes: `Loan defaulted: ${reason}. Applicant: ${loan.applicant.serviceNumber} ${loan.applicant.fullName}. Outstanding balance: K${Number(loan.balance).toFixed(2)}. Per Constitution Art. 6.8(f), the Committee must decide on (i) ineligibility for new loans (already enforced in checkLoanEligibility), (ii) welfare offset, and (iii) escalation to the Dispute Resolution Panel if repayment cannot be agreed.`,
         },
       });
       casesOpened++;
@@ -707,7 +707,7 @@ export async function detectDefaults(
         userId: loan.applicantId,
         type: 'LOAN_DEFAULTED',
         title: 'Your soft loan is in default',
-        body: `${reason}. You are ineligible for new soft loans until this is cleared. Constitution Art. 5.5(f).`,
+        body: `${reason}. You are ineligible for new soft loans until this is cleared. Constitution Art. 6.8(f).`,
         link: `/soft-loans/${loan.id}`,
       },
     });

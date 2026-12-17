@@ -45,7 +45,7 @@ export default async function SoftLoanApplicationsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Lending Sub-Committee</CardTitle>
-            <CardDescription>Constitution Art. 5.5(d) - 2 of 3 required for approval</CardDescription>
+            <CardDescription>Constitution Art. 6.8(e) - 2 of 3 required for approval</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
@@ -73,7 +73,7 @@ export default async function SoftLoanApplicationsPage() {
             <CardTitle className="text-base text-amber-800">No active Lending Sub-Committee</CardTitle>
             <CardDescription className="text-amber-700">
               The General Meeting must establish the Sub-Committee before any loans can be approved.
-              (Constitution Art. 5.5(d))
+              (Constitution Art. 6.8(e))
             </CardDescription>
           </CardHeader>
         </Card>

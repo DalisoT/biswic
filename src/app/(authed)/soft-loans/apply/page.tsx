@@ -46,7 +46,7 @@ export default function ApplyForLoanPage() {
       <div>
         <h1 className="text-2xl font-bold font-heading">Apply for a Soft Loan</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Constitution Art. 5.5: max K{config.softLoans.maxPrincipal.toLocaleString()}, up to {config.softLoans.maxTermMonths} months, {(config.softLoans.interestRatePerAnnum * 100).toFixed(0)}% p.a. interest.
+          Constitution Art. 6.8: max K{config.softLoans.maxPrincipal.toLocaleString()}, up to {config.softLoans.maxTermMonths} months, {(config.softLoans.interestRatePerAnnum * 100).toFixed(0)}% p.a. interest.
         </p>
       </div>
 
