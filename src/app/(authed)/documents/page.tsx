@@ -1,5 +1,6 @@
 import { requireUser } from '@/lib/auth/require-user';
 import { prisma } from '@/lib/db';
+import { getSignedDocumentUrl } from '@/lib/supabase/storage';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FileText, FilePlus } from 'lucide-react';
@@ -30,9 +31,19 @@ export default async function DocumentsPage() {
     orderBy: { createdAt: 'desc' },
   });
 
+  // Files live in a private bucket, so hand the page a short-lived signed URL.
+  // If signing fails (file missing, or fileUrl is already an absolute URL),
+  // fall back to the stored value so the row still renders.
+  const linked = await Promise.all(
+    docs.map(async (d) => ({
+      ...d,
+      href: await getSignedDocumentUrl(d.fileUrl).catch(() => d.fileUrl),
+    }))
+  );
+
   const grouped = CATEGORIES.map((c) => ({
     ...c,
-    docs: docs.filter((d) => d.category === c.code),
+    docs: linked.filter((d) => d.category === c.code),
   })).filter((g) => g.docs.length > 0);
 
   return (
@@ -79,7 +90,7 @@ export default async function DocumentsPage() {
                     <div className="flex items-center gap-2 shrink-0">
                       <Badge variant="outline">{d.accessLevel}</Badge>
                       <a
-                        href={d.fileUrl}
+                        href={d.href}
                         target="_blank"
                         rel="noopener"
                         className="text-sm text-navy-700 hover:underline"
