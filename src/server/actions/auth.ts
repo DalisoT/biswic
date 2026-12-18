@@ -61,6 +61,7 @@ export async function signInAction(
   const parsed = signInSchema.safeParse({
     serviceNumber: formData.get('serviceNumber'),
     password: formData.get('password'),
+    acceptTerms: formData.get('acceptTerms'),
   });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? 'Invalid input.' };
