@@ -25,6 +25,7 @@ const CATEGORIES = [
 export default async function DocumentsPage() {
   const user = await requireUser();
   const role = user.role;
+  const canManage = canActAs(user, canManageDocuments);
 
   const docs = await prisma.document.findMany({
     where: role === 'MEMBER' ? { accessLevel: { in: ['PUBLIC', 'MEMBER'] } } : {},
@@ -53,7 +54,7 @@ export default async function DocumentsPage() {
           <h1 className="text-2xl font-bold font-heading">Documents</h1>
           <p className="text-sm text-muted-foreground mt-1">Constitution, minutes, reports, and agreements</p>
         </div>
-        {canActAs(user, canManageDocuments) && (
+        {canManage && (
           <Button asChild>
             <Link href="/documents/upload"><FilePlus className="h-4 w-4 mr-1" /> Upload</Link>
           </Button>
@@ -82,6 +83,9 @@ export default async function DocumentsPage() {
                       <FileText className="h-5 w-5 text-muted-foreground shrink-0" />
                       <div className="min-w-0">
                         <div className="font-medium truncate">{d.title}</div>
+                        {d.description && (
+                          <div className="text-xs text-muted-foreground truncate">{d.description}</div>
+                        )}
                         <div className="text-xs text-muted-foreground">
                           {formatDate(d.createdAt)} · {(d.fileSize / 1024).toFixed(0)} KB
                         </div>
@@ -89,6 +93,14 @@ export default async function DocumentsPage() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <Badge variant="outline">{d.accessLevel}</Badge>
+                      {canManage && (
+                        <Link
+                          href={'/documents/' + d.id + '/edit'}
+                          className="text-sm text-navy-700 hover:underline"
+                        >
+                          Edit
+                        </Link>
+                      )}
                       <a
                         href={d.href}
                         target="_blank"
