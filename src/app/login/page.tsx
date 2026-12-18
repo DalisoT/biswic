@@ -30,11 +30,16 @@ function LoginPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') ?? '/dashboard';
+  const linkError = searchParams.get('error');
 
   const [serviceNumber, setServiceNumber] = useState('');
   const [password, setPassword] = useState('');
   const [accepted, setAccepted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    linkError === 'link_expired'
+      ? 'That link is invalid or has expired. Please request a new password reset.'
+      : null
+  );
   const [pending, startTransition] = useTransition();
 
   const handleSubmit = (e: React.FormEvent) => {

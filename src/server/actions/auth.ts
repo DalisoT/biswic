@@ -228,10 +228,10 @@ export async function signOutAction(): Promise<never> {
  * Request a password-reset email. Always returns the same message to
  * avoid leaking which service numbers exist on file.
  *
- * The reset email will contain a link to ${NEXT_PUBLIC_APP_URL}/reset-password
- * where the user lands on a Supabase-recovery session and can set a new
- * password. Configure the Site URL + redirect allowlist in the Supabase
- * dashboard to match.
+ * The reset email links to ${NEXT_PUBLIC_APP_URL}/auth/callback with a
+ * token_hash (see supabase/email-templates/reset-password.html). The
+ * callback route verifies the token server-side and redirects to
+ * /reset-password, where the user sets a new password.
  */
 export async function requestPasswordResetAction(
   formData: FormData
@@ -255,7 +255,7 @@ export async function requestPasswordResetAction(
 
   if (allowed && user?.email) {
     const admin = createAdminClient();
-    const redirectTo = `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/reset-password`;
+    const redirectTo = `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/auth/callback?next=/reset-password`;
     const { error } = await admin.auth.resetPasswordForEmail(user.email, {
       redirectTo,
     });

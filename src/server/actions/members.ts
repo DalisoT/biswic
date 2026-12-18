@@ -153,16 +153,16 @@ export async function createMemberAction(formData: FormData): Promise<CreateMemb
   });
 
   // Send the password-recovery email so the new user can set their own
-  // password. Falls back to a console warning if the email fails -- the
-  // Secretary can re-trigger the email from the Supabase dashboard.
+  // password. resetPasswordForEmail actually delivers the email (unlike
+  // generateLink, which only returns a link). The link goes through
+  // /auth/callback so the token is verified server-side before the user
+  // lands on /reset-password.
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-  const { error: linkError } = await admin.auth.admin.generateLink({
-    type: 'recovery',
-    email: data.email,
-    options: { redirectTo: `${appUrl}/reset-password` },
+  const { error: linkError } = await admin.auth.resetPasswordForEmail(data.email, {
+    redirectTo: appUrl + '/auth/callback?next=/reset-password',
   });
   if (linkError) {
-    console.error('[createMember] generateLink failed:', linkError);
+    console.error('[createMember] resetPasswordForEmail failed:', linkError);
   }
 
   await logAudit({
