@@ -2,11 +2,12 @@
 
 **Short name: BISWIC**
 
-**Status: ADOPTED by the Founding General Meeting held on 19 August 2026.**
+**Status: DRAFT — for adoption by a General Meeting. Not yet adopted.**
 
-These are the by-laws of the Cooperative, adopted by the Founding General Meeting held on **19 August
-2026**, and filed with the application for registration under the **Co-operative Societies Act, No. 20
-of 1998**.
+These are the restated by-laws of the Cooperative. The Constitution adopted on 19 August 2026 (as
+amended on 12 October 2026) remains the governing document until a General Meeting adopts these
+by-laws, and they take effect on registration under the **Co-operative Societies Act, No. 20 of
+1998**.
 
 They describe what the Cooperative does and cover every matter the Act requires a co-operative
 society's by-laws to cover.
@@ -24,11 +25,13 @@ amendments.
 
 | # | Requirement | Done |
 | --- | --- | --- |
-| a | A written proposal signed by at least 10 members, or by the Committee | ☑ 10 members |
-| b | Included in the agenda of a General Meeting, with at least 14 days' notice | ☑ 14 days |
-| c | Passed by a two-thirds (2/3) majority of members present and voting | ☑ 45 of 45 |
-| d | Recorded in Schedule C | ☑ row 1 |
+| a | A written proposal signed by at least 10 members, or by the Committee | ☐ |
+| b | Included in the agenda of a General Meeting, with at least 14 days' notice | ☐ |
+| c | Passed by a two-thirds (2/3) majority of members present and voting | ☐ |
+| d | Recorded in Schedule C | ☐ |
 | e | Registered with the Registrar of Co-operatives | ☐ |
+
+Rows a to d are to be completed at the adoption meeting — see the meeting pack in `docs/bylaws-adoption-pack/`.
 
 > Under section 20(2) of the Act, by-laws and amendments to them take effect **only after they have
 > been registered with the Registrar**.
@@ -37,7 +40,7 @@ amendments.
 
 | Article | Blank | Fill in with |
 | --- | --- | --- |
-| 4.5 | **ten per centum (10%)** | settled; recorded by Resolution 1 of the adoption meeting |
+| 4.5 | **ten per centum (10%)** | stated in Article 4.5 |
 
 Everything else is settled. Eligibility is the whole Zambia Defence Forces; meetings may be held
 online; the Annual General Meeting is in March; the registered office is 1 Commando Unit, WO's and
@@ -46,22 +49,25 @@ and the annual membership fee are both nil; the land gate is K50,000 and the bus
 K40,000. Contributions may be recorded by the Treasurer, the Deputy Treasurer and the Chair of
 Capital Development.
 
-The Reserve Fund percentage is settled at ten per centum (10%). The Act does not prescribe one;
-Resolution 1 of the adoption meeting records it.
+The Reserve Fund percentage is fixed at ten per centum (10%) in Article 4.5. The Act does not
+prescribe one.
 
 ### The resolution
 
-> **RESOLVED** that the Founding General Meeting of the Brothers in Service Welfare, Land and
-> Investment Co-operative Society Limited, held on **19 August 2026**, **adopts these by-laws as the
-> by-laws of the Cooperative**, and authorises the Chairperson of this meeting and the Secretary to
+To be moved and recorded at the adoption meeting. The draft resolution is:
+
+> **RESOLVED** that the General Meeting of the Brothers in Service Welfare, Land and Investment
+> Co-operative Society Limited, held on **[DATE OF MEETING]** at **[VENUE / JOINING DETAILS]**,
+> **adopts these by-laws as the by-laws of the Cooperative** in substitution for the Constitution
+> adopted on 19 August 2026, and authorises the Chairperson of this meeting and the Secretary to
 > sign **four (4) copies** and to present them, with the application for registration, to the
 > Registrar of Co-operatives.
 >
-> Proposed by: **AKAPELWA A** (104760)   Seconded by: **KAFULA R** (105242)
+> Proposed by: ______________________   Seconded by: ______________________
 >
-> Votes for: **45**   Votes against: **0**   Abstentions: **0**
+> Votes for: ________   Votes against: ________   Abstentions: ________
 >
-> Carried by a two-thirds (2/3) majority of members present and voting — 45 of 45 votes cast, being 100%: **YES**
+> Carried by a two-thirds (2/3) majority of members present and voting: YES / NO
 
 ---
 
@@ -915,8 +921,8 @@ indicated they will attend, shall be recorded.
 
 ## Article 15 — Adoption and Signatures
 
-**Adoption.** These by-laws are adopted by the Founding General Meeting held on **19 August 2026**.
-They are signed in four (4) copies for registration.
+**Adoption.** These by-laws are to be adopted by the General Meeting held on **[DATE OF MEETING]** at
+**[VENUE / JOINING DETAILS]**. They are signed in four (4) copies for registration.
 
 | | |
 | --- | --- |
@@ -926,7 +932,7 @@ They are signed in four (4) copies for registration.
 | TRUSTEE 2 | TRUSTEE 3 |
 | DATE | PLACE |
 
-**Meeting.** The Founding General Meeting was held online. The joining details were not recorded.
+**Meeting.** The adoption meeting was held at **[VENUE / JOINING DETAILS — record the venue, or the online platform and joining details]**.
 
 ---
 
@@ -942,9 +948,10 @@ created once land is acquired.
 
 | No. | Date | Article | Amendment | Passed by | Registered |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 19 Aug 2026 | All | These by-laws adopted in full as the by-laws of the Cooperative | Founding General Meeting, 19 August 2026 | [to be completed] |
+| 1 | 12 Oct 2026 | 4.1, 5 | Funeral Support and Medical Emergency funds closed; Education Levy closed; Soft Loans Fund opened at 15%; Land raised to 60%; Admin set at 5% | General Meeting, 12 October 2026 | [to be completed] |
+| 2 | [DATE OF MEETING] | All | These by-laws adopted in full as the by-laws of the Cooperative, in substitution for the Constitution of 19 August 2026 | General Meeting, [DATE OF MEETING] | [to be completed] |
 
 ---
 
-*Brothers in Service Welfare, Land and Investment Co-operative Society Limited · By-laws · Adopted 19
-August 2026*
+*Brothers in Service Welfare, Land and Investment Co-operative Society Limited · By-laws · Draft for
+adoption*
