@@ -32,8 +32,19 @@ import { FOUNDING_MEMBERS, LATE_JOINERS, COMMITTEE } from './founding-members';
 
 const prisma = new PrismaClient();
 
-const OFFICER_PASSWORD = process.env.SEED_OFFICER_PASSWORD || 'ChangeMe123!';
-const MEMBER_PASSWORD = process.env.SEED_MEMBER_PASSWORD || 'ChangeMe123!';
+// The old hard-coded default only applies to a local dev seed. When seeding
+// with NODE_ENV=production the passwords must come from the environment.
+function seedPassword(envVar: string): string {
+  const value = process.env[envVar];
+  if (value) return value;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(envVar + ' must be set when NODE_ENV=production.');
+  }
+  return 'ChangeMe123!';
+}
+
+const OFFICER_PASSWORD = seedPassword('SEED_OFFICER_PASSWORD');
+const MEMBER_PASSWORD = seedPassword('SEED_MEMBER_PASSWORD');
 const SEED_DOMAIN = process.env.SEED_EMAIL_DOMAIN || 'biswic.coop';
 
 // Constitution Art. 2.2: founding register signed 22 July 2026.

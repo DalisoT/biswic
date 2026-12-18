@@ -98,6 +98,68 @@ export async function recordFailedLogin(opts: {
 }
 
 /**
+ * IP-based throttle, alongside the per-account lockout above.
+ * ----------------------------------------------------------------------------
+ * The per-account lockout can be turned against a member: anyone who knows a
+ * service number can fail ten sign-ins and lock them out. To slow that down,
+ * and to stop one host trying many service numbers, count recent FAILED_LOGIN
+ * rows from the same address (already written to the AuditLog with ipAddress)
+ * and refuse further attempts once the window is full.
+ *
+ * No new table: AuditLog is indexed on (action, createdAt) and every failed
+ * attempt is already recorded there.
+ */
+const IP_WINDOW_MINUTES = 15;
+const IP_FAILED_LOGIN_LIMIT = 25;
+
+export async function isIpThrottled(ipAddress: string): Promise<boolean> {
+  if (!ipAddress || ipAddress === 'unknown') return false;
+  const since = new Date(Date.now() - IP_WINDOW_MINUTES * 60 * 1000);
+  const recentFailures = await prisma.auditLog.count({
+    where: {
+      action: AUDIT_ACTIONS.FAILED_LOGIN,
+      ipAddress,
+      createdAt: { gte: since },
+    },
+  });
+  return recentFailures >= IP_FAILED_LOGIN_LIMIT;
+}
+
+/**
+ * Password-reset request throttle. Counts PASSWORD_RESET_REQUESTED rows from
+ * the same address in the same window; when the allowance is spent the caller
+ * skips sending the email but returns the same message as usual.
+ */
+const IP_RESET_REQUEST_LIMIT = 10;
+
+export async function allowPasswordResetRequest(
+  ipAddress: string,
+  userAgent: string,
+  serviceNumber: string
+): Promise<boolean> {
+  if (ipAddress && ipAddress !== 'unknown') {
+    const since = new Date(Date.now() - IP_WINDOW_MINUTES * 60 * 1000);
+    const recent = await prisma.auditLog.count({
+      where: {
+        action: AUDIT_ACTIONS.PASSWORD_RESET_REQUESTED,
+        ipAddress,
+        createdAt: { gte: since },
+      },
+    });
+    if (recent >= IP_RESET_REQUEST_LIMIT) return false;
+  }
+  await logAudit({
+    action: AUDIT_ACTIONS.PASSWORD_RESET_REQUESTED,
+    entity: 'User',
+    entityId: serviceNumber,
+    ipAddress,
+    userAgent,
+    notes: 'Password reset email requested',
+  });
+  return true;
+}
+
+/**
  * Clear the counters on a successful sign-in.
  */
 export async function clearFailedLogins(userId: string): Promise<void> {

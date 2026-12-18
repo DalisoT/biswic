@@ -24,6 +24,8 @@ import {
   checkLockout,
   recordFailedLogin,
   clearFailedLogins,
+  isIpThrottled,
+  allowPasswordResetRequest,
 } from '@/lib/auth/auth-attempts';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
 import { TERMS_VERSION, TERMS_TITLE } from '@/lib/legal';
@@ -80,6 +82,13 @@ export async function signInAction(
   const hdrs = headers();
   const ipAddress = hdrs.get('x-forwarded-for') ?? 'unknown';
   const userAgent = hdrs.get('user-agent') ?? 'unknown';
+
+  // 0. IP throttle: too many failures from this network in the window.
+  if (await isIpThrottled(ipAddress)) {
+    return {
+      error: 'Too many failed sign-in attempts from this network. Please wait a few minutes and try again.',
+    };
+  }
 
   // 1. Lockout check
   const lockout = await checkLockout(serviceNumber);
@@ -239,7 +248,12 @@ export async function requestPasswordResetAction(
     select: { email: true },
   });
 
-  if (user?.email) {
+  const hdrs = headers();
+  const ipAddress = hdrs.get('x-forwarded-for') ?? 'unknown';
+  const userAgent = hdrs.get('user-agent') ?? 'unknown';
+  const allowed = await allowPasswordResetRequest(ipAddress, userAgent, serviceNumber);
+
+  if (allowed && user?.email) {
     const admin = createAdminClient();
     const redirectTo = `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/reset-password`;
     const { error } = await admin.auth.resetPasswordForEmail(user.email, {

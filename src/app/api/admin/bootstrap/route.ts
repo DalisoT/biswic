@@ -22,6 +22,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { timingSafeEqual } from 'node:crypto';
 import { prisma } from '@/lib/db';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { FOUNDING_MEMBERS } from '../../../../../prisma/founding-members';
@@ -58,8 +59,8 @@ const OFFICERS: OfficerSeed[] = [
 ];
 
 const SEED_DOMAIN = process.env.SEED_EMAIL_DOMAIN || 'biswic.coop';
-const OFFICER_PASSWORD = process.env.SEED_OFFICER_PASSWORD || 'ChangeMe123!';
-const MEMBER_PASSWORD = process.env.SEED_MEMBER_PASSWORD || 'ChangeMe123!';
+const OFFICER_PASSWORD = process.env.SEED_OFFICER_PASSWORD ?? '';
+const MEMBER_PASSWORD = process.env.SEED_MEMBER_PASSWORD ?? '';
 const FOUNDING_REGISTER_DATE = new Date('2026-07-22');
 
 async function ensureUser(opts: {
@@ -147,6 +148,12 @@ async function ensureUser(opts: {
   return userId;
 }
 
+function tokensMatch(provided: string, expected: string): boolean {
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export async function GET(request: NextRequest) {
   const expected = process.env.BOOTSTRAP_TOKEN;
   if (!expected) {
@@ -159,8 +166,17 @@ export async function GET(request: NextRequest) {
     request.nextUrl.searchParams.get('token') ??
     request.headers.get('x-bootstrap-token') ??
     '';
-  if (provided !== expected) {
+  if (!tokensMatch(provided, expected)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+  if (!OFFICER_PASSWORD || !MEMBER_PASSWORD) {
+    return NextResponse.json(
+      {
+        error:
+          'Set SEED_OFFICER_PASSWORD and SEED_MEMBER_PASSWORD in the environment. The old default password is no longer accepted.',
+      },
+      { status: 503 },
+    );
   }
 
   const created: { serviceNumber: string; id: string }[] = [];
