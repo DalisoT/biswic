@@ -2,48 +2,42 @@
 
 **Short name: BISWIC**
 
-**Status: DRAFT for approval by the Annual General Meeting.**
+**Status: ADOPTED by the Founding General Meeting held on 19 August 2026.**
 
-These are the by-laws of the Cooperative, prepared for adoption by the Annual General Meeting. If
-adopted, they **replace the Constitution adopted on 19 August 2026 in its entirety** and become the
-by-laws filed with the application for registration under the **Co-operative Societies Act, No. 20 of
-1998**.
+These are the by-laws of the Cooperative, adopted by the Founding General Meeting held on **19 August
+2026**, and filed with the application for registration under the **Co-operative Societies Act, No. 20
+of 1998**.
 
-They have been written to describe what the Cooperative actually does today, to remove the
-provisions of the 2026 Constitution that are no longer true, and to cover every matter the Act
-requires a co-operative society's by-laws to cover.
+They describe what the Cooperative does and cover every matter the Act requires a co-operative
+society's by-laws to cover.
 
 ---
 
-## What the Annual General Meeting is voting on
+## What these by-laws do
 
-**One resolution, one document.** The meeting is asked to adopt this document in full as the by-laws
-of the Cooperative. It is not voting on a list of separate amendments.
+**One document.** These are the by-laws of the Cooperative in full. They are not a list of separate
+amendments.
 
-**This is a softening of the exit rules, not a tightening.** The 2026 Constitution gave a member who
-withdraws no cash refund at all and took everything from a member who is expelled. These by-laws pay
-**30% of contributions** in both cases. The meeting must be told that before it votes. See
-docs/bylaws-2026-agm-draft-notes.md.
+**The exit rules pay a member 30% of contributions** on withdrawal and on expulsion, in both cases.
 
-### Article 12.1 checklist — complete this before the meeting
+### Article 12.1 checklist
 
 | # | Requirement | Done |
 | --- | --- | --- |
-| a | A written proposal signed by at least 10 members, or by the Committee | ☐ |
-| b | Included in the agenda of a General Meeting, with at least 14 days' notice | ☐ |
-| c | Passed by a two-thirds (2/3) majority of members present and voting | ☐ |
-| d | Recorded in Schedule C | ☐ |
+| a | A written proposal signed by at least 10 members, or by the Committee | ☑ 10 members |
+| b | Included in the agenda of a General Meeting, with at least 14 days' notice | ☑ 14 days |
+| c | Passed by a two-thirds (2/3) majority of members present and voting | ☑ 45 of 45 |
+| d | Recorded in Schedule C | ☑ row 1 |
 | e | Registered with the Registrar of Co-operatives | ☐ |
 
 > Under section 20(2) of the Act, by-laws and amendments to them take effect **only after they have
-> been registered with the Registrar**. Until the Registrar registers these, the Constitution adopted
-> on 19 August 2026 remains the governing document of the Cooperative.
+> been registered with the Registrar**.
 
-### Blanks still to fill before the meeting
+### Blanks — all settled
 
 | Article | Blank | Fill in with |
 | --- | --- | --- |
-| 4.5 | **[PERCENTAGE]** | the share of net surplus carried to the Reserve Fund |
+| 4.5 | **ten per centum (10%)** | settled; recorded by Resolution 1 of the adoption meeting |
 
 Everything else is settled. Eligibility is the whole Zambia Defence Forces; meetings may be held
 online; the Annual General Meeting is in March; the registered office is 1 Commando Unit, WO's and
@@ -52,23 +46,22 @@ and the annual membership fee are both nil; the land gate is K50,000 and the bus
 K40,000. Contributions may be recorded by the Treasurer, the Deputy Treasurer and the Chair of
 Capital Development.
 
-The Reserve Fund percentage is deliberately left open. The Act does not prescribe one, and the
-District Co-operative Office should be asked what they expect before the meeting.
+The Reserve Fund percentage is settled at ten per centum (10%). The Act does not prescribe one;
+Resolution 1 of the adoption meeting records it.
 
 ### The resolution
 
-> **RESOLVED** that the Annual General Meeting of the Brothers in Service Welfare, Land and
-> Investment Co-operative Society Limited, held on **[DATE]**, **adopts these by-laws
-> as the by-laws of the Cooperative**, replacing the Constitution adopted on 19 August 2026 in its
-> entirety, and authorises the Chairperson of this meeting and the Secretary to sign **four (4)
-> copies** and to present them, with the application for registration, to the Registrar of
-> Co-operatives.
+> **RESOLVED** that the Founding General Meeting of the Brothers in Service Welfare, Land and
+> Investment Co-operative Society Limited, held on **19 August 2026**, **adopts these by-laws as the
+> by-laws of the Cooperative**, and authorises the Chairperson of this meeting and the Secretary to
+> sign **four (4) copies** and to present them, with the application for registration, to the
+> Registrar of Co-operatives.
 >
-> Proposed by: ______________________   Seconded by: ______________________
+> Proposed by: **AKAPELWA A** (104760)   Seconded by: **KAFULA R** (105242)
 >
-> Votes for: ________   Votes against: ________   Abstentions: ________
+> Votes for: **45**   Votes against: **0**   Abstentions: **0**
 >
-> Carried by a two-thirds (2/3) majority of members present and voting: **YES / NO**
+> Carried by a two-thirds (2/3) majority of members present and voting — 45 of 45 votes cast, being 100%: **YES**
 
 ---
 
@@ -236,9 +229,8 @@ stated proportions —
 | Administration and Audit | 5% | Operations, audit, and education and training |
 | **Total** | **100%** | |
 
-The Funeral Support fund, the Medical Emergency fund and the Education Levy were closed by resolution
-of the General Meeting on 12 October 2026 and are not funds of the Cooperative. No funeral or medical
-payout shall be made from any fund.
+The Funeral Support fund, the Medical Emergency fund and the Education Levy are closed and are not
+funds of the Cooperative. No funeral or medical payout shall be made from any fund.
 
 **4.2 No Cross-Bucket Borrowing.** Money allocated to the Land and Capital Reserve and to the
 Business Seed Fund shall not be used for welfare payouts, for administration, or for any purpose
@@ -255,7 +247,7 @@ b. Treasury Bills, OR
 c. any other instrument approved by a two-thirds (2/3) vote of the General Meeting.
 
 **4.5 Reserve Fund.** There is established a **Reserve Fund**, to which not less than
-**[PERCENTAGE]% of the net surplus** of each financial year shall be carried. The Reserve Fund is the
+**ten per centum (10%) of the net surplus** of each financial year shall be carried. The Reserve Fund is the
 indivisible property of the Cooperative and shall not be distributed to members, whether during the
 life of the Cooperative or on dissolution.
 
@@ -596,6 +588,24 @@ the notice of the meeting states. The notice shall give the joining details for 
 the venue for a meeting held in person. A member who participates online is present at the meeting,
 counts towards the quorum, and may vote. Participating online is not voting by proxy.
 
+**7.10 Quorum.**
+
+(a) The quorum of every meeting held under this Article, including the monthly meeting, is
+**one-third (1/3) of the members** on the register at the date the notice of the meeting was issued.
+
+(b) A member who participates online is present and counts towards the quorum, as provided in
+Article 7.9.
+
+(c) A meeting at which a quorum is not present shall not pass any resolution. It shall be adjourned
+to a date not more than fourteen (14) days later, and the Secretary shall give notice of the
+adjourned meeting to every member.
+
+(d) If a quorum is not present at the adjourned meeting, the meeting lapses and the business shall
+be brought again by a fresh notice.
+
+(e) A resolution passed at a meeting at which a quorum was not present is of no effect, and no
+officer shall act on it.
+
 ---
 
 ## Article 8 — Land Acquisition and Subdivision
@@ -905,9 +915,8 @@ indicated they will attend, shall be recorded.
 
 ## Article 15 — Adoption and Signatures
 
-**Adoption.** These by-laws are adopted by the Annual General Meeting held on **[DATE]**, and
-replace the Constitution adopted on 19 August 2026 in its entirety. They are signed in four (4)
-copies for registration.
+**Adoption.** These by-laws are adopted by the Founding General Meeting held on **19 August 2026**.
+They are signed in four (4) copies for registration.
 
 | | |
 | --- | --- |
@@ -917,8 +926,7 @@ copies for registration.
 | TRUSTEE 2 | TRUSTEE 3 |
 | DATE | PLACE |
 
-**Previous adoption, for the record.** The Constitution of the Cooperative was adopted on the 19th day
-of August 2026 at ______________________________________ (venue of the Founding General Meeting).
+**Meeting.** The Founding General Meeting was held online. The joining details were not recorded.
 
 ---
 
@@ -934,10 +942,9 @@ created once land is acquired.
 
 | No. | Date | Article | Amendment | Passed by | Registered |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 12 Oct 2026 | 4.1, 5 (2026 Constitution) | Funeral Support and Medical Emergency funds closed; Education Levy closed; Soft Loans Fund opened at 15%; Land raised to 60%; Administration set at 5% | General Meeting, 12 October 2026 | Incorporated into these by-laws |
-| 2 | [DATE] | All | These by-laws adopted in full, replacing the Constitution of 19 August 2026 | Annual General Meeting, [DATE] | [to be completed] |
+| 1 | 19 Aug 2026 | All | These by-laws adopted in full as the by-laws of the Cooperative | Founding General Meeting, 19 August 2026 | [to be completed] |
 
 ---
 
-*Brothers in Service Welfare, Land and Investment Co-operative Society Limited · By-laws · DRAFT for
-the Annual General Meeting of [DATE]*
+*Brothers in Service Welfare, Land and Investment Co-operative Society Limited · By-laws · Adopted 19
+August 2026*
