@@ -5,30 +5,30 @@
  * "documents". We never expose the raw path; instead we generate short-
  * lived signed URLs on demand.
  *
- * The bucket must be created in the Supabase dashboard (Storage -> New
- * bucket -> name: "documents", Public: OFF). This is a one-time manual
- * step; the app will throw a clear error if it's missing.
+ * The bucket is created by supabase/migrations/0013_documents_bucket.sql
+ * (Storage -> New bucket -> name: "documents", Public: OFF). The app will
+ * throw a clear error if it is missing.
  *
  * Usage:
  *   import { getSignedDocumentUrl } from '@/lib/supabase/storage';
  *   const url = await getSignedDocumentUrl('constitution-2025.pdf', 600);
  */
 
-import { createClient } from './server';
+import { createAdminClient } from './admin';
 
 const DOCUMENTS_BUCKET = 'documents';
 const DEFAULT_EXPIRY_SECONDS = 60 * 60; // 1 hour
 
 /**
  * Generate a signed URL for a file in the documents bucket.
- * Throws if the file does not exist or the user is not authorized
- * (the RLS policy on storage.objects handles the auth check).
+ * Throws if the file does not exist. Callers must already have checked that
+ * the user may see the document; signing runs through the service-role client.
  */
 export async function getSignedDocumentUrl(
   path: string,
   expiresIn: number = DEFAULT_EXPIRY_SECONDS
 ): Promise<string> {
-  const supabase = createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase.storage
     .from(DOCUMENTS_BUCKET)
     .createSignedUrl(path, expiresIn);
@@ -51,7 +51,7 @@ export async function uploadDocument(
   file: File | Blob,
   contentType?: string
 ): Promise<string> {
-  const supabase = createClient();
+  const supabase = createAdminClient();
   const { error } = await supabase.storage
     .from(DOCUMENTS_BUCKET)
     .upload(path, file, {
