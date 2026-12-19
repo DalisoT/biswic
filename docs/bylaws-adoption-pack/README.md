@@ -70,9 +70,7 @@ at least **14 days** for an amendment. Use 14 days.
 
 ## Note on the earlier minutes
 
-`docs/bylaws-adoption-minutes-2026-12.md` is the minutes of the 19 August 2026 founding meeting,
-but it currently describes that meeting as adopting the restated text (30% exit rule, Internal
-Auditor, Trustees and so on). Since the 19 August meeting adopted the original Constitution, those
-minutes must be brought into line with what was actually adopted and signed before they are filed.
-The minutes of the new meeting (`03-minutes.md`) are what records the adoption of the restated
-by-laws.
+`docs/bylaws-adoption-minutes-2026-12.md` is the minutes of the 19 August 2026 founding meeting.
+They record the adoption of the original Constitution of 19 August 2026, and nothing else: the
+restated by-laws were not before that meeting. The minutes of the new meeting (`03-minutes.md`)
+are what records the adoption of the restated by-laws.
