@@ -1,0 +1,33 @@
+﻿prisma/seed-learning-zambia.ts(2317,11): error TS2322: Type 'string' is not assignable to type 'QuizQuestionType'.
+scripts/delete-fw-trustee.ts(117,38): error TS2345: Argument of type 'SupabaseClient<any, "public", "public", any, any>' is not assignable to parameter of type 'SupabaseClient<unknown, { PostgrestVersion: string; }, never, never, { PostgrestVersion: string; }>'.
+  Type '"public"' is not assignable to type 'never'.
+scripts/delete-placeholder-officers.ts(318,38): error TS2345: Argument of type 'SupabaseClient<any, "public", "public", any, any>' is not assignable to parameter of type 'SupabaseClient<unknown, { PostgrestVersion: string; }, never, never, { PostgrestVersion: string; }>'.
+  Type '"public"' is not assignable to type 'never'.
+src/app/(authed)/finance/soft-loan-defaults/page.tsx(91,64): error TS2345: Argument of type 'Date | null' is not assignable to parameter of type 'string | Date'.
+  Type 'null' is not assignable to type 'string | Date'.
+src/app/(authed)/soft-loans/apply/page.tsx(70,49): error TS2345: Argument of type 'number' is not assignable to parameter of type 'SetStateAction<3000>'.
+src/app/(authed)/soft-loans/apply/page.tsx(84,50): error TS2345: Argument of type 'number' is not assignable to parameter of type 'SetStateAction<6>'.
+src/app/learn/me/page.tsx(135,35): error TS2322: Type '{ id: string; quizId: string; userId: string; completedAt: Date | null; score: number; passed: boolean; startedAt: Date; } | { score: number; passed: boolean; completedAt: Date; }' is not assignable to type '{ score: number; passed: boolean; completedAt: Date; } | null'.
+  Type '{ id: string; quizId: string; userId: string; completedAt: Date | null; score: number; passed: boolean; startedAt: Date; }' is not assignable to type '{ score: number; passed: boolean; completedAt: Date; }'.
+    Types of property 'completedAt' are incompatible.
+      Type 'Date | null' is not assignable to type 'Date'.
+        Type 'null' is not assignable to type 'Date'.
+src/app/settings/page.tsx(22,49): error TS2345: Argument of type 'string | number | true | JsonObject | JsonArray' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/components/layout/command-palette.tsx(189,15): error TS2322: Type '{ type: string; label: string; href: string; icon: LucideIcon; }[]' is not assignable to type 'RecentItem[]'.
+  Type '{ type: string; label: string; href: string; icon: LucideIcon; }' is not assignable to type 'RecentItem'.
+    Types of property 'type' are incompatible.
+      Type 'string' is not assignable to type '"recent"'.
+src/components/soft-loans/run-default-detection-button.tsx(22,32): error TS2339: Property 'loansChecked' does not exist on type '{ loansChecked: number; repaymentsMarked: number; loansDefaulted: string[]; casesOpened: number; success: boolean; error?: undefined; } | { error: any; }'.
+  Property 'loansChecked' does not exist on type '{ error: any; }'.
+src/components/soft-loans/run-default-detection-button.tsx(22,67): error TS2339: Property 'repaymentsMarked' does not exist on type '{ loansChecked: number; repaymentsMarked: number; loansDefaulted: string[]; casesOpened: number; success: boolean; error?: undefined; } | { error: any; }'.
+  Property 'repaymentsMarked' does not exist on type '{ error: any; }'.
+src/components/soft-loans/run-default-detection-button.tsx(22,110): error TS2339: Property 'loansDefaulted' does not exist on type '{ loansChecked: number; repaymentsMarked: number; loansDefaulted: string[]; casesOpened: number; success: boolean; error?: undefined; } | { error: any; }'.
+  Property 'loansDefaulted' does not exist on type '{ error: any; }'.
+src/components/soft-loans/run-default-detection-button.tsx(22,148): error TS2339: Property 'casesOpened' does not exist on type '{ loansChecked: number; repaymentsMarked: number; loansDefaulted: string[]; casesOpened: number; success: boolean; error?: undefined; } | { error: any; }'.
+  Property 'casesOpened' does not exist on type '{ error: any; }'.
+src/server/actions/contributions.ts(269,14): error TS2339: Property 'isFoundingMember' does not exist on type '{ id: string; serviceNumber: string; fullName: string; rank: string | null; joinedAt: Date; }'.
+src/server/actions/profile.ts(97,7): error TS2322: Type 'string | null' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+  Type 'null' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+src/server/services/claim-service.ts(68,7): error TS2353: Object literal may only specify known properties, and 'writtenConsent' does not exist in type 'Without<WelfareClaimCreateInput, WelfareClaimUncheckedCreateInput> & WelfareClaimUncheckedCreateInput'.
+src/server/services/claim-service.ts(198,13): error TS2339: Property 'writtenConsent' does not exist on type '{ id: string; createdAt: Date; updatedAt: Date; type: ClaimType; description: string | null; memberId: string; bucketId: string | null; beneficiary: string; eventDate: Date; ... 12 more ...; paidAt: Date | null; }'.

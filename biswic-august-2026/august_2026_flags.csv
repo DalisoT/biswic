@@ -1,0 +1,6 @@
+display_name,amount,reason,action_needed
+The Vice Chairman,100,officer -- not on this roll,record under CHAIR-001 / VICE-001 manually
+The Chairman,100,officer -- not on this roll,record under CHAIR-001 / VICE-001 manually
+Mphande G,100,no match on roll,confirm spelling or find the correct service number
+Kunda G,200,no match on roll,confirm spelling or find the correct service number
+Chewe J,100,no match on roll,roll has CHEWE D (svc 104914); CHEWE J may be a typo or a different person not in this subgroup

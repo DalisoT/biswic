@@ -1,0 +1,16 @@
+[
+  
+  
+  
+  {
+    "slug": "mastering-civil-servant-salary",
+    "title": "Mastering Your Civil Servant Salary",
+    "summary":
+      "Understand every line of your payslip: basic pay, allowances, NAPSA, PAYE, and the \"take-home\" trap that catches most civil servants.",
+    "audience": ["MEMBER", "CHAIRPERSON", "VICE_CHAIRPERSON", "FW", "SECRETARY", "TREASURER", "DEPUTY_TREASURER", "CCD"],
+    "order": 6,
+    "lessons": [
+      {
+        "order": 1,
+        "title": "Anatomy of a Zambian civil servant payslip",
+        "content": "# Anatomy of a Zambian civil servant payslip\n\nMost civil servants look at their payslip and only see the **net pay** at the bottom. That"s a mistake. To make smart financial decisions, you need to understand every line.\\n\\n## The standard components\\n\\n| Line | What it is | Typical % of gross |\\n| --- | --- | --- |\\n| Basic Pay | The fixed salary for your grade and notch | 100% |\\n| Housing Allowance | Taxable, supposed to cover rent | ~30% of basic |\\n| Transport Allowance | Taxable, supposed to cover commute | ~15% of basic |\\n| Rural Hardship Allowance | If posted to rural area | Variable |\\n| Shift / On-Call Allowance | If your job requires it | Variable |\\n| **Gross Pay** | Sum of all earnings | — |\\n| NAPSA (5%) | Pension contribution | -5% of basic |\\n| PAYE | Pay-As-You-Earn income tax | -0% to -37.5% (sliding scale) |\\n| Union dues / loans | If applicable | Variable |\\n| **Net Pay** | What hits your account | 60-80% of gross |\\n\\n## The three deductions that matter\\n\\n### 1. NAPSA (5% of basic pay)\\n- Goes into your retirement savings\\n- Matched 5% by your employer (so 10% total per month)\\n- Stays in NAPSA until retirement (or 55, whichever is later)\\n- **Important**: NAPSA is NOT your emergency fund. Don"t think of it as accessible money.\n\n### 2. PAYE (Pay-As-You-Earn)\n- This is the tax band system: 0%, 20%, 30%, 37.5% as your income rises\n- The first K5,100/month is tax-free (2024 thresholds; chec
