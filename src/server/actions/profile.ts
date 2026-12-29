@@ -3,15 +3,15 @@
 /**
  * Profile server actions.
  * ----------------------------------------------------------------------------
- * Replaces the previous auth() pattern with requireUser. The self-service
- * change-password action is GONE -- password changes go through the
- * reset-email flow (see src/server/actions/auth.ts and the
- * /forgot-password page).
+ * Replaces the previous auth() pattern with requireUser. changePasswordAction
+ * lets a signed-in member set a new password directly; the reset-email flow
+ * (src/server/actions/auth.ts and /forgot-password) remains for anyone who
+ * cannot sign in.
  *
  * markPasswordChangedAction: stamps User.lastPasswordChangedAt = now() so
  * the dashboard "set your password" nudge can be dismissed. Called by:
  *   1. /reset-password form after a successful Supabase updateUser()
- *   2. (Future) settings page inline password-change form
+ *   2. the settings page inline password-change form
  * Does NOT itself change the password -- Supabase Auth owns that.
  */
 
@@ -21,6 +21,7 @@ import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth/require-user';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { createClient as createServerClient } from '@/lib/supabase/server';
 import type { Prisma } from '@prisma/client';
 
 const profileSchema = z.object({
@@ -151,4 +152,53 @@ export async function markPasswordChangedAction(): Promise<{ success: true }> {
   revalidatePath('/settings');
 
   return { success: true };
+}
+
+const passwordSchema = z.object({
+  newPassword: z.string().min(8, 'Password must be at least 8 characters.'),
+  confirmPassword: z.string().min(1, 'Please confirm the new password.'),
+});
+
+/**
+ * Self-service password change for a signed-in member.
+ *
+ * Supabase Auth owns the password, so this calls updateUser() with the
+ * caller's own session -- no reset email, no officer involvement. The
+ * minimum length matches /reset-password.
+ */
+export async function changePasswordAction(
+  formData: FormData
+): Promise<{ error?: string; success?: boolean; message?: string }> {
+  const user = await requireUser();
+
+  const parsed = passwordSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? 'Invalid input.' };
+  }
+  if (parsed.data.newPassword !== parsed.data.confirmPassword) {
+    return { error: 'Passwords do not match.' };
+  }
+
+  const supabase = createServerClient();
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.newPassword });
+  if (error) {
+    return { error: error.message };
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { lastPasswordChangedAt: new Date() },
+  });
+
+  await logAudit({
+    userId: user.id,
+    action: AUDIT_ACTIONS.UPDATE,
+    entity: 'User',
+    entityId: user.id,
+    notes: 'Password changed (self-service)',
+  });
+
+  revalidatePath('/settings');
+  revalidatePath('/dashboard');
+  return { success: true, message: 'Your password has been changed.' };
 }

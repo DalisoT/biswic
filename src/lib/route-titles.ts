@@ -29,6 +29,7 @@ export const ROUTE_TITLES: Record<string, string> = {
   '/reports': 'Reports',
   '/notifications': 'Notifications',
   '/settings': 'Settings',
+  '/admin/login-health': 'Login health',
   '/finance': 'Finance',
   '/finance/contributions': 'Contributions',
   '/finance/contributions/import': 'Import payroll',

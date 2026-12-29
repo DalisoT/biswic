@@ -164,17 +164,57 @@ export async function signInAction(
   const supabase = createServerClient();
   const sentinelEmail = `null+${serviceNumber.toLowerCase()}@biswic.invalid`;
   const authEmail = user.email ?? sentinelEmail;
-  const { error } = await supabase.auth.signInWithPassword({
+  const { error: firstAttemptError } = await supabase.auth.signInWithPassword({
     email: authEmail,
     password,
   });
-  if (error) {
+
+  // The member row's email and the address on the Supabase auth account can drift apart:
+  // seeded <service number>@biswic.coop placeholders, the later move to the sentinel, or an
+  // email edit whose auth update failed. When they differ, Supabase rejects the sign-in before
+  // the password is compared, so a member who typed the right password is told it is wrong.
+  // Retry once with the address that is actually on the auth account.
+  let signInError = firstAttemptError;
+  let signedInViaAuthEmail = false;
+  let failureReason: string | null = firstAttemptError ? 'password rejected' : null;
+  if (firstAttemptError) {
+    const admin = createAdminClient();
+    const { data: authData } = await admin.auth.admin.getUserById(user.id);
+    const actualEmail = authData?.user?.email?.trim().toLowerCase() ?? null;
+    if (!actualEmail) {
+      failureReason = 'no Supabase auth account for this member';
+    } else if (actualEmail !== authEmail.trim().toLowerCase()) {
+      const retry = await supabase.auth.signInWithPassword({ email: actualEmail, password });
+      if (retry.error) {
+        failureReason = 'auth account email differs from the member row, and the password was rejected';
+      } else {
+        signInError = null;
+        failureReason = null;
+        signedInViaAuthEmail = true;
+      }
+    }
+  }
+
+  if (signInError) {
     await recordFailedLogin({
       userId: user.id,
       serviceNumber,
       ipAddress,
       userAgent,
     });
+    if (failureReason !== 'password rejected') {
+      // A structural cause, not a wrong password. Recorded separately so it neither
+      // inflates the IP throttle nor disappears behind the generic message.
+      await logAudit({
+        userId: user.id,
+        action: AUDIT_ACTIONS.LOGIN_BLOCKED,
+        entity: 'User',
+        entityId: user.id,
+        ipAddress,
+        userAgent,
+        notes: 'Sign-in failed: ' + failureReason,
+      });
+    }
     return { error: 'Invalid service number or password.' };
   }
 
@@ -197,6 +237,9 @@ export async function signInAction(
     entityId: user.id,
     ipAddress,
     userAgent,
+    notes: signedInViaAuthEmail
+      ? 'Signed in with the auth account email (member row email differs)'
+      : undefined,
   });
 
   // redirect() throws; the function never returns past here.

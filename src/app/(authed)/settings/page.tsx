@@ -7,6 +7,7 @@ import { roleLabel } from '@/lib/permissions';
 import { config } from '@/lib/config';
 import { ProfileForm } from '@/components/settings/profile-form';
 import { PasswordForm } from '@/components/settings/password-form';
+import { ChangePasswordForm } from '@/components/settings/change-password-form';
 
 export const dynamic = 'force-dynamic';
 
@@ -125,10 +126,16 @@ export default async function SettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Change password</CardTitle>
-          <CardDescription>Send yourself a reset link to set a new password</CardDescription>
+          <CardDescription>Set a new password here while you are signed in</CardDescription>
         </CardHeader>
-        <CardContent>
-          <PasswordForm serviceNumber={user.serviceNumber} />
+        <CardContent className="space-y-6">
+          <ChangePasswordForm />
+          <div className="border-t pt-4">
+            <p className="text-sm text-muted-foreground mb-3">
+              Locked out or cannot sign in? Send yourself a reset link instead.
+            </p>
+            <PasswordForm serviceNumber={user.serviceNumber} />
+          </div>
         </CardContent>
       </Card>
 

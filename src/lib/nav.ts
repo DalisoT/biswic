@@ -297,6 +297,13 @@ export const NAV_SECTIONS: NavSection[] = [
         roles: OFFICER_ROLES,
         description: 'Suspended members',
       },
+      {
+        label: 'Login Health',
+        href: '/admin/login-health',
+        icon: AlertCircle,
+        roles: OFFICER_ROLES,
+        description: 'Members who cannot sign in',
+      },
     ],
   },
   {
