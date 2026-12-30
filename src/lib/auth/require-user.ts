@@ -16,22 +16,9 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { prisma } from '@/lib/db';
+import { toAuthUser, type AuthUser } from '@/lib/auth/auth-user';
 
-export type AuthUser = {
-  id: string;
-  serviceNumber: string;
-  role: string;
-  email: string;
-  fullName: string;
-  // Global admin override. Bypasses every role check while keeping the
-  // visible role label intact. Set via SQL or scripts/grant-admin.ts.
-  isAdmin: boolean;
-  // null = user is still on a system-set password (default "ChangeMe123!"
-  // for seeded members, generated 16-char random for /members/new
-  // admissions). Stamped by markPasswordChangedAction on successful reset
-  // / change. The dashboard shows a "set your password" nudge while null.
-  lastPasswordChangedAt: Date | null;
-};
+export type { AuthUser };
 
 export type AuthResult<T> =
   | { ok: true; user: AuthUser; data?: T }
@@ -58,19 +45,11 @@ export async function getUser(): Promise<AuthUser | null> {
       fullName: true,
       isAdmin: true,
       lastPasswordChangedAt: true,
+      isActive: true,
     },
   });
-  if (!dbUser) return null;
 
-  return {
-    id: dbUser.id,
-    serviceNumber: dbUser.serviceNumber,
-    role: dbUser.role,
-    email: dbUser.email ?? authUser.email ?? '',
-    fullName: dbUser.fullName,
-    isAdmin: dbUser.isAdmin,
-    lastPasswordChangedAt: dbUser.lastPasswordChangedAt,
-  };
+  return toAuthUser(dbUser, authUser.email);
 }
 
 /**
