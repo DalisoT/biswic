@@ -17,6 +17,9 @@ import {
   canViewAllMembers,
   canViewReconciliation,
   canManageMembers,
+  canViewDocument,
+  canDisburseLoan,
+  canRecordLoanRepayment,
   ADJUST_BUCKET_ROLES,
 } from '../../src/lib/permissions';
 
@@ -163,3 +166,55 @@ describe('canActAsAnyRole', () => {
     expect(canActAsAnyRole({ role: 'MEMBER' }, LAND_ROLES)).toBe(false);
   });
 });
+
+describe('canViewDocument', () => {
+  it('lets everyone see PUBLIC and MEMBER documents', () => {
+    expect(canViewDocument('MEMBER', false, 'PUBLIC')).toBe(true);
+    expect(canViewDocument('MEMBER', false, 'MEMBER')).toBe(true);
+    expect(canViewDocument('LSC_MEMBER', false, 'MEMBER')).toBe(true);
+  });
+
+  it('keeps OFFICER and EXECUTIVE documents from members and sub-committee roles', () => {
+    expect(canViewDocument('MEMBER', false, 'OFFICER')).toBe(false);
+    expect(canViewDocument('LSC_MEMBER', false, 'OFFICER')).toBe(false);
+    expect(canViewDocument('BUSINESS_MEMBER', false, 'EXECUTIVE')).toBe(false);
+    expect(canViewDocument('FINANCE_MEMBER', false, 'EXECUTIVE')).toBe(false);
+    expect(canViewDocument('WELFARE_OFFICER', false, 'OFFICER')).toBe(false);
+    expect(canViewDocument('IT_COMMS_LEAD', false, 'OFFICER')).toBe(false);
+  });
+
+  it('lets officers see OFFICER and EXECUTIVE documents', () => {
+    expect(canViewDocument('TREASURER', false, 'OFFICER')).toBe(true);
+    expect(canViewDocument('TRUSTEE', false, 'EXECUTIVE')).toBe(true);
+  });
+
+  it('keeps RESTRICTED documents to the Chairperson and admins', () => {
+    expect(canViewDocument('CHAIRPERSON', false, 'RESTRICTED')).toBe(true);
+    expect(canViewDocument('SECRETARY', false, 'RESTRICTED')).toBe(false);
+    expect(canViewDocument('MEMBER', true, 'RESTRICTED')).toBe(true);
+  });
+
+  it('lets the admin override see everything', () => {
+    expect(canViewDocument('MEMBER', true, 'EXECUTIVE')).toBe(true);
+  });
+});
+
+describe('loan officer roles', () => {
+  it('disburses for the Treasurer, Deputy Treasurer, CCD and Chairperson', () => {
+    expect(canDisburseLoan('TREASURER')).toBe(true);
+    expect(canDisburseLoan('DEPUTY_TREASURER')).toBe(true);
+    expect(canDisburseLoan('CCD')).toBe(true);
+    expect(canDisburseLoan('CHAIRPERSON')).toBe(true);
+    expect(canDisburseLoan('SECRETARY')).toBe(false);
+    expect(canDisburseLoan('MEMBER')).toBe(false);
+  });
+
+  it('records repayments for the Treasurer, Deputy Treasurer and CCD', () => {
+    expect(canRecordLoanRepayment('TREASURER')).toBe(true);
+    expect(canRecordLoanRepayment('DEPUTY_TREASURER')).toBe(true);
+    expect(canRecordLoanRepayment('CCD')).toBe(true);
+    expect(canRecordLoanRepayment('CHAIRPERSON')).toBe(false);
+    expect(canRecordLoanRepayment('MEMBER')).toBe(false);
+  });
+});
+

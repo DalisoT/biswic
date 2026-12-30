@@ -102,6 +102,25 @@ export const VIEW_EXPENSES_ROLES: Role[] = [...OFFICER_ROLES];
 export const POST_MEETING_MINUTES_ROLES: Role[] = [ROLES.SECRETARY];
 
 /**
+ * Who may disburse an approved soft loan, and who may record a repayment.
+ *
+ * Rejecting an application is not on this list: the by-laws put that decision
+ * with the Lending Sub-Committee, whose membership only the service can read.
+ */
+export const DISBURSE_LOAN_ROLES: Role[] = [
+  ROLES.TREASURER,
+  ROLES.DEPUTY_TREASURER,
+  ROLES.CCD,
+  ROLES.CHAIRPERSON,
+];
+
+export const RECORD_REPAYMENT_ROLES: Role[] = [
+  ROLES.TREASURER,
+  ROLES.DEPUTY_TREASURER,
+  ROLES.CCD,
+];
+
+/**
  * Role helpers
  */
 export function isOfficer(role: Role | string): boolean {
@@ -215,6 +234,38 @@ export function canActAsAnyRole(
 
 export function canPostMinutes(role: Role | string): boolean {
   return POST_MEETING_MINUTES_ROLES.includes(role as Role);
+}
+
+export function canDisburseLoan(role: Role | string): boolean {
+  return DISBURSE_LOAN_ROLES.includes(role as Role);
+}
+
+export function canRecordLoanRepayment(role: Role | string): boolean {
+  return RECORD_REPAYMENT_ROLES.includes(role as Role);
+}
+
+/**
+ * The five levels a document can be shared at. Matches the zod enum in
+ * src/app/api/documents/route.ts and the AccessLevel enum in the schema.
+ */
+export type DocumentAccessLevel = 'PUBLIC' | 'MEMBER' | 'OFFICER' | 'EXECUTIVE' | 'RESTRICTED';
+
+/**
+ * Who may see a document at a given access level.
+ *
+ * Before this existed the documents page filtered only when role === 'MEMBER',
+ * so every sub-committee and support role saw officer, executive and
+ * restricted files.
+ */
+export function canViewDocument(
+  role: Role | string,
+  isAdmin: boolean,
+  level: DocumentAccessLevel,
+): boolean {
+  if (isAdmin) return true;
+  if (level === 'PUBLIC' || level === 'MEMBER') return true;
+  if (level === 'RESTRICTED') return role === ROLES.CHAIRPERSON;
+  return isOfficer(role);
 }
 
 export function requiresTwoFactor(role: Role | string): boolean {
