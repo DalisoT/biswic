@@ -27,6 +27,11 @@ import { prisma } from '@/lib/db';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
 import { config } from '@/lib/config';
 import { computeLoanSchedule } from '@/lib/soft-loan-math';
+import {
+  canActorRejectLoan,
+  canActorDisburseLoan,
+  canActorRecordRepayment,
+} from '@/lib/soft-loan-auth';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -370,6 +375,18 @@ export async function rejectLoan(loanId: string, rejecterId: string, reason: str
   if (!loan) throw new Error('Loan not found.');
   if (loan.status !== 'PENDING') throw new Error(`Loan is already ${loan.status}; cannot reject.`);
 
+  const actor = await prisma.user.findUnique({
+    where: { id: rejecterId },
+    select: { id: true, role: true, isAdmin: true },
+  });
+  if (!actor) throw new Error('Rejecter not found.');
+  const committee = await prisma.lendingSubCommittee.findFirst({
+    where: { isActive: true },
+    select: { chairId: true, member1Id: true, member2Id: true },
+  });
+  const auth = canActorRejectLoan(actor, committee, loan.applicantId);
+  if (!auth.ok) throw new Error(auth.reason);
+
   const updated = await prisma.softLoan.update({
     where: { id: loanId },
     data: {
@@ -410,6 +427,14 @@ export async function disburseLoan(loanId: string, disburserId: string) {
   if (loan.status !== 'APPROVED') {
     throw new Error(`Loan is ${loan.status}; only APPROVED loans can be disbursed.`);
   }
+
+  const actor = await prisma.user.findUnique({
+    where: { id: disburserId },
+    select: { id: true, role: true, isAdmin: true },
+  });
+  if (!actor) throw new Error('Disburser not found.');
+  const auth = canActorDisburseLoan(actor);
+  if (!auth.ok) throw new Error(auth.reason);
 
   // Check the SOFT_LOANS bucket has enough balance
   const bucket = await prisma.bucket.findUnique({ where: { code: 'SOFT_LOANS' } });
@@ -511,6 +536,14 @@ export async function recordRepayment(input: RecordRepaymentInput) {
   if (repayment.loan.status !== 'DISBURSED' && repayment.loan.status !== 'REPAYING' && repayment.loan.status !== 'DEFAULTED') {
     throw new Error(`Cannot record repayment for a loan in status ${repayment.loan.status}.`);
   }
+
+  const actor = await prisma.user.findUnique({
+    where: { id: input.recordedById },
+    select: { id: true, role: true, isAdmin: true },
+  });
+  if (!actor) throw new Error('Recorder not found.');
+  const auth = canActorRecordRepayment(actor);
+  if (!auth.ok) throw new Error(auth.reason);
 
   const bucket = await prisma.bucket.findUnique({ where: { code: 'SOFT_LOANS' } });
   if (!bucket) throw new Error('SOFT_LOANS bucket not found.');

@@ -27,7 +27,12 @@ import {
   type LendingApproverRole,
 } from '@/server/services/soft-loan-service';
 import { computeLoanSchedule } from '@/lib/soft-loan-math';
-import { hasAdminAccess } from '@/lib/permissions';
+import {
+  hasAdminAccess,
+  canActAs,
+  canDisburseLoan,
+  canRecordLoanRepayment,
+} from '@/lib/permissions';
 
 const applySchema = z.object({
   principal: z.coerce.number().positive(),
@@ -172,6 +177,9 @@ export async function rejectLoanAction(formData: FormData) {
 
 export async function disburseLoanAction(formData: FormData) {
   const user = await requireUser();
+  if (!canActAs(user, canDisburseLoan)) {
+    return { error: 'Only the Treasurer, Deputy Treasurer, CCD or Chairperson may disburse a loan.' };
+  }
   const loanId = formData.get('loanId')?.toString();
   if (!loanId) return { error: 'Missing loanId.' };
   try {
@@ -208,6 +216,9 @@ const repaymentSchema = z.object({
 
 export async function recordRepaymentAction(formData: FormData) {
   const user = await requireUser();
+  if (!canActAs(user, canRecordLoanRepayment)) {
+    return { error: 'Only the Treasurer, Deputy Treasurer or CCD may record a repayment.' };
+  }
   const parsed = repaymentSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? 'Invalid input.' };
