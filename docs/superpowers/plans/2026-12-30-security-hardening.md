@@ -694,7 +694,7 @@ export async function notifyAdmins(input: {
   const admins = await prisma.user.findMany({
     where: {
       isActive: true,
-      OR: [{ isAdmin: true }, { role: { in: OFFICER_ROLES }],
+      OR: [{ isAdmin: true }, { role: { in: OFFICER_ROLES } }],
       ...(input.excludeUserId ? { id: { not: input.excludeUserId } } : {}),
     },
     select: { id: true },
