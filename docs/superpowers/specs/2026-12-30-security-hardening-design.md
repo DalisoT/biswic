@@ -278,8 +278,11 @@ requires `isOfficer(role)` or `isAdmin`; for `RESTRICTED` it requires `CHAIRPERS
 
 ### 5.3 Notifications
 
-`createNotification`, `notifyAllMembers`, `notifyAdmins` and `markAllRead` move, unchanged, to a
-new plain module `src/server/notifications.ts` with no `'use server'` directive.
+`createNotification`, `notifyAllMembers`, `notifyAdmins` and `markAllRead` move to a new plain
+module `src/server/notifications.ts` with no `'use server'` directive. Their bodies are unchanged
+except `notifyAdmins`, which now reads `OFFICER_ROLES` from `src/lib/permissions.ts` instead of
+its own hard-coded role list (chairman's ruling, 30 December 2026): the CCD and the Trustees are
+now notified, the Welfare Officer and the IT/Comms Lead no longer are.
 `src/server/actions/notifications.ts` keeps only `markNotificationReadAction` and
 `markAllNotificationsReadAction`. Importers to update: `src/server/actions/soft-loans.ts`,
 `members.ts`, `learn.ts`, `contributions.ts`, and `src/app/api/meetings/route.ts`,
@@ -339,8 +342,8 @@ test fails the build if a new export appears without a check, or if a helper is 
 - Banning a deactivated member's Supabase auth account; the `isActive` check is enough to keep
   them out of the app.
 - Narrowing `user_select_officers`, which lets sub-committee roles read every member row.
-- `notifyAdmins` reaching eight roles while `canViewDocument` admits all eight officer roles; the
-  difference is that Trustees and the CCD can open an officer document but are not notified.
+- (Removed 30 December 2026: the chairman ruled that `notifyAdmins` must read `OFFICER_ROLES`, so
+  its recipients now match the eight officer roles. See section 5.3.)
 
 ## 9. Rollout
 
