@@ -5,7 +5,7 @@ import { canManageDocuments, canActAs } from '@/lib/permissions';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
 import { uploadDocument } from '@/lib/supabase/storage';
 import { z } from 'zod';
-import { notifyAllMembers, notifyAdmins } from '@/server/actions/notifications';
+import { notifyAllMembers, notifyAdmins } from '@/server/notifications';
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 

@@ -13,7 +13,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth/require-user';
-import { createNotification, notifyAdmins } from '@/server/actions/notifications';
+import { createNotification, notifyAdmins } from '@/server/notifications';
 import { config } from '@/lib/config';
 import {
   applyForLoan,
@@ -26,7 +26,6 @@ import {
   rejectLoan,
   type LendingApproverRole,
 } from '@/server/services/soft-loan-service';
-import { computeLoanSchedule } from '@/lib/soft-loan-math';
 import {
   hasAdminAccess,
   canActAs,
@@ -83,13 +82,6 @@ export async function checkEligibilityAction(): Promise<{ eligible: boolean; rea
 export async function getOutstandingLoanAction() {
   const user = await requireUser();
   return getOutstandingLoan(user.id);
-}
-
-export async function previewLoanScheduleAction(
-  principal: number,
-  termMonths: number,
-) {
-  return computeLoanSchedule(principal, termMonths);
 }
 
 // ---------------------------------------------------------------------------

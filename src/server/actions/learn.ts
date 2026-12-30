@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth/require-user';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
-import { createNotification } from '@/server/actions/notifications';
+import { createNotification } from '@/server/notifications';
 import { gradeQuiz, type GradingQuestionType } from '@/lib/quiz-grading';
 
 // ----------------------------------------------------------------------------

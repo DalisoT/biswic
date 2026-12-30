@@ -26,7 +26,7 @@ import { isFoundingLockActive } from '@/lib/config';
 import { resolveLeavingMonth, isRedactedMember, formatMonthLabel, monthKeyOf } from '@/lib/member-leaving';
 import { resolveJoiningDate, parseJoiningDate, formatJoiningDate } from '@/lib/member-joining';
 import { firstLiableMonth } from '@/lib/contribution-report';
-import { notifyAdmins } from '@/server/actions/notifications';
+import { notifyAdmins } from '@/server/notifications';
 
 // Zambian phone format: +260 followed by 9 digits (e.g. +260971234567)
 const PHONE_RE = /^\+260\d{9}$/;

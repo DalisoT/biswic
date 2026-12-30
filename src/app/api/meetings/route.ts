@@ -4,7 +4,7 @@ import { prisma } from '@/lib/db';
 import { canPostMinutes, canActAs } from '@/lib/permissions';
 import { logAudit, AUDIT_ACTIONS } from '@/lib/audit';
 import { z } from 'zod';
-import { notifyAllMembers } from '@/server/actions/notifications';
+import { notifyAllMembers } from '@/server/notifications';
 
 const schema = z.object({
   title: z.string().min(1),
