@@ -17,7 +17,7 @@
 import { createAdminClient } from './admin';
 
 const DOCUMENTS_BUCKET = 'documents';
-const DEFAULT_EXPIRY_SECONDS = 60 * 60; // 1 hour
+const DEFAULT_EXPIRY_SECONDS = 60; // 1 minute
 
 /**
  * Generate a signed URL for a file in the documents bucket.

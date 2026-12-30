@@ -1,11 +1,15 @@
 import { requireUser } from '@/lib/auth/require-user';
 import { prisma } from '@/lib/db';
-import { getSignedDocumentUrl } from '@/lib/supabase/storage';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FileText, FilePlus } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
-import { canManageDocuments, canActAs } from '@/lib/permissions';
+import {
+  canManageDocuments,
+  canActAs,
+  canViewDocument,
+  type DocumentAccessLevel,
+} from '@/lib/permissions';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -27,20 +31,14 @@ export default async function DocumentsPage() {
   const role = user.role;
   const canManage = canActAs(user, canManageDocuments);
 
-  const docs = await prisma.document.findMany({
-    where: role === 'MEMBER' ? { accessLevel: { in: ['PUBLIC', 'MEMBER'] } } : {},
-    orderBy: { createdAt: 'desc' },
-  });
+  const docs = await prisma.document.findMany({ orderBy: { createdAt: 'desc' } });
 
-  // Files live in a private bucket, so hand the page a short-lived signed URL.
-  // If signing fails (file missing, or fileUrl is already an absolute URL),
-  // fall back to the stored value so the row still renders.
-  const linked = await Promise.all(
-    docs.map(async (d) => ({
-      ...d,
-      href: await getSignedDocumentUrl(d.fileUrl).catch(() => d.fileUrl),
-    }))
-  );
+  // Files live in a private bucket. The page no longer signs a URL: the link
+  // goes to /api/documents/[id]/url, which checks the access level again and
+  // mints a 60-second signed URL when the member clicks.
+  const linked = docs
+    .filter((d) => canViewDocument(role, user.isAdmin, d.accessLevel as DocumentAccessLevel))
+    .map((d) => ({ ...d, href: `/api/documents/${d.id}/url` }));
 
   const grouped = CATEGORIES.map((c) => ({
     ...c,
