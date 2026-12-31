@@ -1,12 +1,9 @@
 /* BISWIC Service Worker
  * ----------------------------------------------------------------------------
  * - Caches the app shell for offline launch
- * - Network-first for API routes (always fresh data)
- * - Cache-first for static assets (hashed filenames = safe to cache forever)
- * - HTML pages: network-only (no caching). Caching HTML causes stale-deploy
- *   failures -- the cached HTML references old chunk hashes that no longer
- *   exist on the new deploy, so the browser hits "Failed to fetch" on load.
- * - Skip waiting + clients claim so new versions take effect immediately
+ * - Caches only build output and static files (hashed filenames = safe)
+ * - Everything else, including HTML and client navigation, is network-only:
+ *   those responses carry a signed-in member's data
  *
  * Bump CACHE_NAME on every deploy so old caches get invalidated on activate.
  */
@@ -33,46 +30,31 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+const STATIC_EXTENSIONS = /\.(?:css|js|mjs|woff2?|png|svg|jpg|jpeg|gif|webp|ico|json|webmanifest)$/i;
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  const sameOrigin = url.origin === self.location.origin;
+  if (url.origin !== self.location.origin) return;
 
-  // API routes: network only (never cache auth or live data)
-  if (sameOrigin && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/_next/data'))) {
-    return;
-  }
+  // Only build output and static files are cached. HTML pages and Next.js
+  // client-navigation (RSC) requests are never cached: they carry a signed-in
+  // member's data, and the old catch-all branch stored them on the device,
+  // where the next person to use the browser could be served them.
+  const isBuildAsset = url.pathname.startsWith('/_next/static');
+  const isStaticFile = STATIC_EXTENSIONS.test(url.pathname);
+  if (!isBuildAsset && !isStaticFile) return;
 
-  // HTML pages: network only. Caching them causes stale-deploy
-  // "Failed to fetch" errors when chunk hashes rotate.
-  if (sameOrigin && req.headers.get('accept')?.includes('text/html')) {
-    return;
-  }
-
-  // Next.js _next/static assets: cache-first (hashed filenames = safe)
-  if (sameOrigin && url.pathname.startsWith('/_next/static')) {
-    event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-        return res;
-      })),
-    );
-    return;
-  }
-
-  // Other same-origin static assets: cache-first
-  if (sameOrigin) {
-    event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-        return res;
-      })),
-    );
-  }
+  event.respondWith(
+    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      if (!res.ok) return res;
+      const copy = res.clone();
+      caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+      return res;
+    })),
+  );
 });
 
 self.addEventListener('push', (event) => {
