@@ -36,7 +36,8 @@ export async function GET(
       status: 302,
       headers: { 'Cache-Control': 'no-store' },
     });
-  } catch {
+  } catch (err) {
+    console.error('[documents] sign failed:', err);
     return NextResponse.json({ error: 'file unavailable' }, { status: 404 });
   }
 }
