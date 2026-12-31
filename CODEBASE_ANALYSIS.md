@@ -190,7 +190,6 @@ The README (`README.md:62-78`) claims all 14 features are ✅. The audit below c
 
 - **Soft Loans** (Constitution Art. 5.5): `(authed)/soft-loans/page.tsx`, `(authed)/soft-loans/apply/page.tsx`, `(authed)/soft-loans/[id]/page.tsx`, `(authed)/finance/soft-loan-applications/page.tsx`, `(authed)/finance/soft-loan-applications/[id]/page.tsx`, `(authed)/finance/soft-loan-register/page.tsx`, `(authed)/finance/soft-loan-defaults/page.tsx`. Actions in `src/server/actions/soft-loans.ts` and service in `src/server/services/soft-loan-service.ts`. **This is a major feature the README under-represents.** Sacred rules S7a–e enforced.
 - **Admin Lockouts** (officer-only): `(authed)/admin/lockouts/page.tsx` with `clearMemberLockAction` in `src/server/actions/members.ts:381-437`. Useful for "5 failed attempts" trap during the WhatsApp-onboarding rollout.
-- **Bootstrap route**: `src/app/api/admin/bootstrap/route.ts:150-241` — `GET` with `BOOTSTRAP_TOKEN` creates the 73 seed users idempotently.
 
 ---
 
@@ -301,7 +300,7 @@ The current seed (`prisma/seed.ts:73-147`) **does not call `bcrypt.hash` or writ
 
 Phone numbers are **deterministic** (`+260950105644`, `+260950105550`, etc., from `prisma/founding-members.ts:26-64`) — not `Math.random()`. The Math.random flag in CONTINUE_HERE §7.4 is no longer accurate.
 
-The `founding-members.ts` roll has 63 entries (verified with `grep -c serviceNumber: prisma/founding-members.ts` = 63). Combined with 10 officers in the seed, that's 73 users — one short of the Constitution's 74 (acknowledged at `prisma/seed.ts:539` and `src/app/api/admin/bootstrap/route.ts:240`).
+The `founding-members.ts` roll has 63 entries (verified with `grep -c serviceNumber: prisma/founding-members.ts` = 63). Combined with 10 officers in the seed, that's 73 users — one short of the Constitution's 74 (acknowledged at `prisma/seed.ts:539`).
 
 ### What `supabase/migrations/` contains
 
@@ -351,7 +350,6 @@ The schema is fully aligned with the migrations.
 2. The Supabase project itself must be created. The README points to a specific project ID (`ecazhcauszvmcttmpalu`) in the 0009 migration comments — that is the previous environment.
 3. SMTP for password-reset emails must be configured in the Supabase dashboard (out-of-the-box sends from `supabase.io`; production wants a custom domain).
 4. The `documents` and `membership-register` Storage buckets must be created in the Supabase dashboard (the 0006 migration creates `membership-register` automatically; `documents` is left manual per `src/lib/supabase/storage.ts:8-10`).
-5. The `BOOTSTRAP_TOKEN` env var must be set in Vercel before running `/api/admin/bootstrap`.
 
 ### Stale items in `CONTINUE_HERE.md` and `RUNBOOK.md`
 
@@ -399,7 +397,7 @@ If you are joining the codebase cold, read these in the order shown, then browse
    - **Supabase service-role key** (Project Settings → API → service_role). Update the new key in Vercel's `SUPABASE_SERVICE_ROLE_KEY` AND in local `.env`.
    - **Supabase anon key** is safe to keep but is also rotatable.
    - **Reset every seeded account's password** by either re-running the seed (which uses Supabase admin) or by sending reset emails via the dashboard. Do not reuse the `ChangeMe123!` default.
-2. **Seed defaults still ship in the repo.** `prisma/seed.ts:36-37` and the API route at `src/app/api/admin/bootstrap/route.ts:60-62` default to `ChangeMe123!`. The README warns about this. If the rotation above succeeds, the in-app reset flow forces every user to set their own password on first login (the `PasswordSetupBanner` in `src/app/(authed)/dashboard/page.tsx:93-95` and the `markPasswordChangedAction` in `src/server/actions/profile.ts:128-149`).
+2. **Seed defaults still ship in the repo.** `prisma/seed.ts:36-37` default to `ChangeMe123!`. The README warns about this. If the rotation above succeeds, the in-app reset flow forces every user to set their own password on first login (the `PasswordSetupBanner` in `src/app/(authed)/dashboard/page.tsx:93-95` and the `markPasswordChangedAction` in `src/server/actions/profile.ts:128-149`).
 
 ### ⚠️ Runtime / data integrity risks
 
@@ -482,7 +480,6 @@ NEXT_PUBLIC_APP_URL="http://localhost:3000"   # or https://members.biswic.coop i
 SEED_OFFICER_PASSWORD="ChangeMe123!"        # DO NOT ship this default to prod
 SEED_MEMBER_PASSWORD="ChangeMe123!"
 SEED_EMAIL_DOMAIN="biswic.coop"
-BOOTSTRAP_TOKEN=""                            # any random 16+ char string; required for /api/admin/bootstrap
 ```
 
 ### Vercel deployment
@@ -500,8 +497,6 @@ pnpm install
 pnpm prisma:generate
 pnpm prisma:seed           # creates 73 users (10 officers + 63 nominal roll) + 12 months of contributions + 2 claims + 3 meetings + 1 constitution + 1 land opp + 2 events + 1 charity project
 ```
-
-Or, in Vercel, hit `GET /api/admin/bootstrap` once with the `BOOTSTRAP_TOKEN` header (or `?token=` query). The endpoint is idempotent.
 
 After seed:
 - Officers: `CHAIR-001`, `VICE-001`, `106759` (CCD, real person), `FW-001`, `SEC-001`, `TR-001`, `DTR-001`, `TRUSTEE-001..003`. Password `ChangeMe123!` (override with `SEED_OFFICER_PASSWORD`).
@@ -524,7 +519,7 @@ Prioritized, opinionated, and concrete. The user has just received a fresh check
 ### Do these on the new laptop, in order
 
 1. **(Today) Rotate the compromised credentials.** Do not skip, do not delay. Supabase dashboard → Database → Reset password. Copy the new pooler password into `DATABASE_URL`. Then Project Settings → API → service_role → reveal/rotate. Copy into `SUPABASE_SERVICE_ROLE_KEY`. Update Vercel env vars and redeploy. The anon key is technically rotatable too; rotate it if the project allows.
-2. **(Today) Reset the in-app seed account passwords.** Re-run the bootstrap (`/api/admin/bootstrap`) after credential rotation. Then in Supabase → Authentication → Users, send each user a password-reset email OR delete and let the seed recreate. The dashboard `PasswordSetupBanner` will then nudge every user to set their own password on next login.
+2. **(Today) Reset the in-app seed account passwords.** Re-run `pnpm prisma:seed` after credential rotation. Then in Supabase → Authentication → Users, send each user a password-reset email OR delete and let the seed recreate. The dashboard `PasswordSetupBanner` will then nudge every user to set their own password on next login.
 3. **(Today) Recreate `.env` and `.env.example` on the new laptop.** Use the template in §9. **Do not paste from the old laptop's `.env`** — assume every value in it is public.
 4. **(Today) Apply the SQL migrations to the Supabase project.** Use the Supabase SQL Editor; paste each file in the order in §9. Verify the triggers work:
    ```sql

@@ -32,15 +32,14 @@ import { FOUNDING_MEMBERS, LATE_JOINERS, COMMITTEE } from './founding-members';
 
 const prisma = new PrismaClient();
 
-// The old hard-coded default only applies to a local dev seed. When seeding
-// with NODE_ENV=production the passwords must come from the environment.
+// The seed has no default password any more. A default is how a production
+// database ends up with accounts nobody chose a password for.
 function seedPassword(envVar: string): string {
   const value = process.env[envVar];
-  if (value) return value;
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error(envVar + ' must be set when NODE_ENV=production.');
+  if (!value) {
+    throw new Error(envVar + ' must be set before seeding.');
   }
-  return 'ChangeMe123!';
+  return value;
 }
 
 const OFFICER_PASSWORD = seedPassword('SEED_OFFICER_PASSWORD');
@@ -123,6 +122,7 @@ async function ensureUser(input: SeedUserInput): Promise<string> {
         service_number: input.serviceNumber,
         full_name: input.fullName,
         role: input.role,
+        phone: input.phone,
       },
     });
     if (error) throw error;
@@ -568,8 +568,6 @@ async function main() {
 
   console.log('\nSeed complete!');
   console.log('\n--- LOGIN CREDENTIALS ---');
-  console.log(`Officers: service number [106147 / 105152 / 106759 / 104879 / 106302 / 105716] + password: ${OFFICER_PASSWORD}`);
-  console.log(`Members:  service number [from the roll in prisma/founding-members.ts] + password: ${MEMBER_PASSWORD}`);
   console.log(`\nEmails are: <service-number-lowercase>@${SEED_DOMAIN}`);
   console.log(`      The roster is synchronised with the live database (67 members).`);
   console.log(`      To add someone: append their row to prisma/founding-members.ts and re-seed.`);

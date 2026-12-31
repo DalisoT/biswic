@@ -23,9 +23,12 @@ const __dirname = dirname(__filename);
 const projectRoot = join(__dirname, '..');
 
 const FORBIDDEN_ROOTS = ['src/app', 'src/components'];
+// No `g` flag: RegExp.prototype.test on a global regex advances lastIndex, so
+// a match in one file could make the next file's test return false and be
+// skipped. That is how a real reference slipped past this check.
 const SEARCH_PATTERNS = [
-  /SUPABASE_SERVICE_ROLE_KEY/g,
-  /process\.env\.SUPABASE_SERVICE_ROLE_KEY/g,
+  /SUPABASE_SERVICE_ROLE_KEY/,
+  /process\.env\.SUPABASE_SERVICE_ROLE_KEY/,
 ];
 
 const errors = [];
