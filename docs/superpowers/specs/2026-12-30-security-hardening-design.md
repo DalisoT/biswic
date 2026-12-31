@@ -244,6 +244,8 @@ There are no INSERT, UPDATE or DELETE policies on any of the twelve tables, so w
 the API are refused by default. `service_role` and the table owner are unaffected, which is what
 the app uses.
 
+Migration `supabase/migrations/0016_revoke_public_execute_on_rls_helpers.sql` (new, run after 0015) revokes the default `PUBLIC` execute privilege on the two helpers above and grants it to `authenticated` only, closing `anon` RPC access to them.
+
 ## 5. Server actions
 
 ### 5.1 Role lists in `src/lib/permissions.ts`
@@ -412,6 +414,7 @@ grant update on table public."User" to authenticated;
 | File | Change |
 | --- | --- |
 | `supabase/migrations/0015_rls_loans_learning_and_user_update.sql` | new |
+| `supabase/migrations/0016_revoke_public_execute_on_rls_helpers.sql` | new; revoke PUBLIC execute on the two 0015 helpers and grant to `authenticated` |
 | `src/lib/permissions.ts` | loan role lists, `canViewDocument` |
 | `src/server/actions/soft-loans.ts` | role gates, delete `previewLoanScheduleAction` |
 | `src/server/services/soft-loan-service.ts` | actor checks in reject, disburse, repayment |
