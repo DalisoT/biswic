@@ -373,7 +373,6 @@ export async function approveLoan(input: ApproveLoanInput) {
 export async function rejectLoan(loanId: string, rejecterId: string, reason: string) {
   const loan = await prisma.softLoan.findUnique({ where: { id: loanId } });
   if (!loan) throw new Error('Loan not found.');
-  if (loan.status !== 'PENDING') throw new Error(`Loan is already ${loan.status}; cannot reject.`);
 
   const actor = await prisma.user.findUnique({
     where: { id: rejecterId },
@@ -386,6 +385,7 @@ export async function rejectLoan(loanId: string, rejecterId: string, reason: str
   });
   const auth = canActorRejectLoan(actor, committee, loan.applicantId);
   if (!auth.ok) throw new Error(auth.reason);
+  if (loan.status !== 'PENDING') throw new Error(`Loan is already ${loan.status}; cannot reject.`);
 
   const updated = await prisma.softLoan.update({
     where: { id: loanId },

@@ -271,7 +271,7 @@ requires `isOfficer(role)` or `isAdmin`; for `RESTRICTED` it requires `CHAIRPERS
   `LendingSubCommittee`, the `CHAIRPERSON` or an admin, and refuses when the actor is the
   applicant. `disburseLoan` re-reads the
   actor's role against `DISBURSE_LOAN_ROLES`; `recordRepayment` re-reads it against
-  `RECORD_REPAYMENT_ROLES`.
+  `RECORD_REPAYMENT_ROLES`. `rejectLoan` authorises the actor before it reads the loan's status.
 - The three rules live as pure functions in a new `src/lib/soft-loan-auth.ts` so they can be unit
   tested without a database; the service loads the actor and the active committee and calls them.
 - `approveLoanAction` and `detectDefaultsAction` are already gated correctly and are left alone.

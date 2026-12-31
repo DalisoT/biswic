@@ -467,7 +467,7 @@ import {
 } from '@/lib/soft-loan-auth';
 ```
 
-In `rejectLoan`, after the `loan.status !== 'PENDING'` check and before `const updated = await prisma.softLoan.update(`, add:
+In `rejectLoan`, after the loan load (`if (!loan) throw new Error('Loan not found.');`) and before the `loan.status !== 'PENDING'` check, add:
 
 ```ts
   const actor = await prisma.user.findUnique({
@@ -482,6 +482,8 @@ In `rejectLoan`, after the `loan.status !== 'PENDING'` check and before `const u
   const auth = canActorRejectLoan(actor, committee, loan.applicantId);
   if (!auth.ok) throw new Error(auth.reason);
 ```
+
+Placement updated by the owner's ruling, 31 December 2026: the actor check runs before the loan status is read, so an unauthorised caller cannot learn the loan's status.
 
 In `disburseLoan`, after the `loan.status !== 'APPROVED'` check and before the bucket lookup, add:
 
