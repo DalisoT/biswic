@@ -397,7 +397,7 @@ If you are joining the codebase cold, read these in the order shown, then browse
    - **Supabase service-role key** (Project Settings → API → service_role). Update the new key in Vercel's `SUPABASE_SERVICE_ROLE_KEY` AND in local `.env`.
    - **Supabase anon key** is safe to keep but is also rotatable.
    - **Reset every seeded account's password** by either re-running the seed (which uses Supabase admin) or by sending reset emails via the dashboard. Do not reuse the `ChangeMe123!` default.
-2. **Seed defaults still ship in the repo.** `prisma/seed.ts:36-37` default to `ChangeMe123!`. The README warns about this. If the rotation above succeeds, the in-app reset flow forces every user to set their own password on first login (the `PasswordSetupBanner` in `src/app/(authed)/dashboard/page.tsx:93-95` and the `markPasswordChangedAction` in `src/server/actions/profile.ts:128-149`).
+2. **Seed passwords now come only from the environment.** `prisma/seed.ts:37-43` (`seedPassword`) throws unless `SEED_OFFICER_PASSWORD` and `SEED_MEMBER_PASSWORD` are set; the repo no longer ships a default password for the seed. If the rotation above succeeds, the in-app reset flow forces every user to set their own password on first login (the `PasswordSetupBanner` in `src/app/(authed)/dashboard/page.tsx:93-95` and the `markPasswordChangedAction` in `src/server/actions/profile.ts:128-149`).
 
 ### ⚠️ Runtime / data integrity risks
 
@@ -499,8 +499,8 @@ pnpm prisma:seed           # creates 73 users (10 officers + 63 nominal roll) + 
 ```
 
 After seed:
-- Officers: `CHAIR-001`, `VICE-001`, `106759` (CCD, real person), `FW-001`, `SEC-001`, `TR-001`, `DTR-001`, `TRUSTEE-001..003`. Password `ChangeMe123!` (override with `SEED_OFFICER_PASSWORD`).
-- Members: real 6-digit service numbers from the roll (`105644`, `105550`, …, see `prisma/founding-members.ts`). Same password.
+- Officers: `CHAIR-001`, `VICE-001`, `106759` (CCD, real person), `FW-001`, `SEC-001`, `TR-001`, `DTR-001`, `TRUSTEE-001..003`. Password is the required `SEED_OFFICER_PASSWORD` env var.
+- Members: real 6-digit service numbers from the roll (`105644`, `105550`, …, see `prisma/founding-members.ts`). Password is the required `SEED_MEMBER_PASSWORD` env var.
 - Email: `<service-number-lowercase>@<SEED_EMAIL_DOMAIN>`.
 
 ### Run the dev server
